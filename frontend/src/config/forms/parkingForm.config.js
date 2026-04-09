@@ -1,0 +1,85 @@
+const parkingFormConfig = {
+  title: 'Нов договор',
+  submitLabel: 'Напред',
+  cancelLabel: 'Отказ',
+  fields: [
+    {
+      name: 'tenantId',
+      type: 'dropdown',
+      label: 'Избери наемател',
+      placeholder: 'Избери фирма',
+      required: true,
+    },
+    {
+      name: 'parkingSpotId',
+      type: 'dropdown',
+      label: 'Паркомясто',
+      placeholder: 'Избери място',
+      required: true,
+    },
+    {
+      name: 'contractType',
+      type: 'dropdown',
+      label: 'Тип',
+      required: true,
+      options: [
+        'Абонат',
+        'Временен',
+        'Дневен',
+        'Паркомясто към павилион',
+        'Паркинг',
+      ],
+    },
+    {
+      name: 'isIndefinite',
+      type: 'checkbox',
+      label: 'Безсрочен договор',
+    },
+    {
+      name: 'startDate',
+      type: 'date',
+      label: 'Начална дата',
+      required: true,
+    },
+    {
+      name: 'endDate',
+      type: 'date',
+      label: 'Крайна дата',
+      required: true,
+    },
+    {
+      name: 'tariffWithVAT',
+      type: 'number',
+      label: 'Тарифа с ДДС',
+      required: true,
+      min: 0,
+      step: '0.01',
+    },
+    {
+      name: 'hygieneFeeVAT',
+      type: 'number',
+      label: 'Хигиенни разходи',
+      required: true,
+      min: 0,
+      step: '0.01',
+    },
+    {
+      name: 'hygieneFeeNoVAT',
+      type: 'number',
+      label: 'Хигиенни разходи без ДДС',
+      required: true,
+      min: 0,
+      step: '0.01',
+    },
+    {
+      name: 'paymentCycleDays',
+      type: 'number',
+      label: 'Цикъл на плащане',
+      required: true,
+      min: 1,
+      step: '1',
+    },
+  ],
+}
+
+export default parkingFormConfig
