@@ -1,6 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const logger = require('../utils/logger');
+
 async function ensureJsonFile(filePath) {
   const directoryPath = path.dirname(filePath);
   await fs.promises.mkdir(directoryPath, { recursive: true });
@@ -21,7 +23,31 @@ async function readJson(filePath) {
     return [];
   }
 
-  return JSON.parse(normalizedContent);
+  try {
+    return JSON.parse(normalizedContent);
+  } catch (error) {
+    logger.error('[ERROR]', `Invalid JSON repaired for ${filePath}`);
+    await fs.promises.writeFile(filePath, '[]\n', 'utf8');
+    return [];
+  }
+}
+
+async function safeArrayRead(filePath) {
+  const currentData = await readJson(filePath);
+
+  if (Array.isArray(currentData)) {
+    return currentData;
+  }
+
+  if (currentData === null || currentData === undefined) {
+    await writeJson(filePath, []);
+    return [];
+  }
+
+  const repairedData = [currentData];
+  await writeJson(filePath, repairedData);
+  logger.warn('[ERROR]', `Non-array JSON repaired for ${filePath}`);
+  return repairedData;
 }
 
 async function writeJson(filePath, data) {
@@ -30,11 +56,7 @@ async function writeJson(filePath, data) {
 }
 
 async function appendToJson(filePath, item) {
-  const currentData = await readJson(filePath);
-
-  if (!Array.isArray(currentData)) {
-    throw new Error(`Expected JSON array in ${filePath}`);
-  }
+  const currentData = await safeArrayRead(filePath);
 
   currentData.push(item);
   await writeJson(filePath, currentData);
@@ -44,6 +66,7 @@ async function appendToJson(filePath, item) {
 
 module.exports = {
   readJson,
+  safeArrayRead,
   writeJson,
   appendToJson,
   generateNextId,

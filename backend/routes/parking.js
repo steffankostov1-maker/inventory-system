@@ -1,7 +1,7 @@
 const express = require('express');
 const { getPropertiesByType } = require('../repositories/propertyRepo');
 
-console.log('parking route loaded');
+
 
 const router = express.Router();
 
@@ -15,4 +15,3 @@ router.get('/', async (req, res) => {
 });
 
 module.exports = router;
-console.log("PARKING ROUTE FILE LOADED");

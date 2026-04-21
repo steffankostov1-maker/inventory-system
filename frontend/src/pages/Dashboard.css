@@ -1,0 +1,293 @@
+.dashboard {
+  padding: 20px;
+  position: relative;
+}
+
+.filter-container {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+.filter-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-button:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.filter-active-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0f766e;
+}
+
+.filter-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+}
+
+.filter-option {
+  text-align: left;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.filter-option:hover {
+  background: #f3f4f6;
+}
+
+.filter-option--active {
+  background: #f0fdf4;
+  color: #15803d;
+  font-weight: 700;
+}
+
+.street-label {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.grid-row-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+
+.grid-row-wrapper.row-gap-after { margin-bottom: 0; }
+.grid-row-wrapper.row-flush     { margin-bottom: 0; }
+.grid-row-wrapper.row-last      { margin-bottom: 0; }
+
+.grid {
+  display: grid;
+  grid-template-rows: repeat(1, 25px);
+  height: 25px;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  background-color: #f0fdf4;
+  min-width: 20px;
+}
+
+.grid-y19  { grid-template-columns: repeat(43, 16px); }
+.grid-y16  { grid-template-columns: repeat(53, 16px); }
+.grid-y15  { grid-template-columns: repeat(53, 16px); }
+.grid-y12  { grid-template-columns: repeat(47, 16px); }
+.grid-y11  { grid-template-columns: repeat(47, 16px); }
+.grid-y8   { grid-template-columns: repeat(57, 16px); }
+.grid-y7   { grid-template-columns: repeat(58, 16px); }
+.grid-y4   { grid-template-columns: repeat(46, 16px); }
+.grid-y1   { grid-template-columns: repeat(61, 16px); }
+
+.grid-y18, .grid-y17, .grid-y14,
+.grid-y3, .grid-y2 {
+  width: 1216px;
+}
+
+.grid-y18, .grid-y17, .grid-y14,
+.grid-y2 {
+  border: none;
+  background-color: transparent;
+  min-width: 0;
+}
+
+.grid-y19-extra {
+  display: grid;
+  grid-template-columns: repeat(14, 16px);
+  grid-template-rows: repeat(1, 1fr);
+  height: 25px;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  background-color: #f0fdf4;
+  margin-left: 304px;
+}
+
+.grid-y16-extra {
+  display: grid;
+  grid-template-columns: repeat(13, 16px);
+  grid-template-rows: repeat(1, 1fr);
+  height: 25px;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  background-color: #f0fdf4;
+  margin-left: 144px;
+}
+
+.grid-y15-extra {
+  display: grid;
+  grid-template-columns: repeat(13, 16px);
+  grid-template-rows: repeat(1, 1fr);
+  height: 25px;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  background-color: #f0fdf4;
+  margin-left: 144px;
+}
+
+.grid-y13-x2 {
+  display: grid;
+  grid-template-columns: repeat(1, 16px);
+  grid-template-rows: repeat(1, 1fr);
+  height: 25px;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  background-color: #f0fdf4;
+  min-width: 0;
+  margin-left: 16px;
+}
+
+.grid-y13-x3 {
+  display: grid;
+  grid-template-columns: repeat(1, 16px);
+  grid-template-rows: repeat(1, 25px);
+  height: 25px;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  background-color: #f0fdf4;
+  min-width: 0;
+  margin-left: 0;
+}
+
+.grid-single-cell {
+  display: grid;
+  grid-template-columns: repeat(1, 16px);
+  grid-template-rows: repeat(1, 25px);
+  height: 25px;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  flex-shrink: 0;
+  margin-left: 976px;
+}
+
+.grid-single-cell-gap {
+  display: grid;
+  grid-template-columns: repeat(1, 16px);
+  grid-template-rows: repeat(1, 25px);
+  height: 25px;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  flex-shrink: 0;
+  margin-left: 14px;
+}
+
+.grid-y12 + .grid-single-cell,
+.grid-y11 + .grid-single-cell {
+  margin-left: 222px;
+}
+
+.grid-y8 + .grid-single-cell {
+  margin-left: 62px;
+}
+
+.grid-y7 + .grid-single-cell {
+  margin-left: 46px;
+}
+
+.grid-y4 + .grid-single-cell {
+  margin-left: 238px;
+}
+
+.grid-cell {
+  border: 1px solid #4ade80;
+  padding: 0;
+  background: linear-gradient(135deg, #86efac 0%, #4ade80 100%);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.grid-cell:hover {
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+  border-color: #16a34a;
+  transform: scale(1.15);
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.45);
+  z-index: 1;
+  position: relative;
+}
+
+.grid-cell:active {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  transform: scale(1.05);
+  box-shadow: 0 1px 3px rgba(22, 163, 74, 0.35);
+}
+
+.grid-cell--blue {
+  background: linear-gradient(135deg, #93c5fd 0%, #3b82f6 100%);
+  border-color: #2563eb;
+}
+
+.grid-cell--blue:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-color: #1d4ed8;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+}
+
+.grid-cell--blue:active {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.35);
+}
+
+.grid-cell--ghost {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  cursor: default;
+  box-shadow: none;
+  border-radius: 2px;
+  transition: none;
+}
+
+.grid-cell--ghost:hover {
+  background: transparent;
+  border-color: #d1d5db;
+  transform: none;
+  box-shadow: none;
+}
+
+.grid-cell--ghost:active {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}

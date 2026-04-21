@@ -1,16 +1,28 @@
 const express = require('express');
 const cors = require('cors');
+const fs = require('fs');
+const path = require('path');
 
 const companiesRoutes = require('./routes/companies');
 const parkingRoutes = require('./routes/parking');
 const relationsRouter = require('./routes/relations');
 const propertiesRoutes = require('./routes/properties');
+const indexationsRouter = require('./routes/indexations');
+const adminRouter = require('./routes/admin');
+const logger = require('./utils/logger');
 const { syncCompanies } = require('./repositories/companyRepo');
 const { syncRelations } = require('./repositories/relationRepo');
 const { syncProperties } = require('./repositories/propertyRepo');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3001;
+
+const relationFiles = [
+  path.join(__dirname, 'data/relations/parkingRelations.json'),
+  path.join(__dirname, 'data/relations/pavilionRelations.json'),
+  path.join(__dirname, 'data/relations/s-warehouses-relations.json'),
+  path.join(__dirname, 'data/relations/warehouse-relations.json'),
+];
 
 app.use(
   cors({
@@ -20,23 +32,36 @@ app.use(
 app.use(express.json());
 
 app.use('/api/companies', companiesRoutes);
-console.log('MOUNTING /api/parking');
 app.use('/api/parking', parkingRoutes);
-console.log('MOUNTING /api/relations');
 app.use('/api/relations', relationsRouter);
 app.use('/api/properties', propertiesRoutes);
+app.use('/api/indexations', indexationsRouter);
+app.use('/api/admin', adminRouter);
+
+async function ensureRelationFiles() {
+  for (const filePath of relationFiles) {
+    try {
+      await fs.promises.access(filePath);
+    } catch {
+      await fs.promises.mkdir(path.dirname(filePath), { recursive: true });
+      await fs.promises.writeFile(filePath, '[]', 'utf8');
+      logger.info('[INIT]', `Created missing relation file: ${filePath}`);
+    }
+  }
+}
 
 async function startServer() {
+  await ensureRelationFiles();
   await syncCompanies();
-  await syncRelations();
+  // await syncRelations(); // disable to stop infinite loop
   await syncProperties();
 
   app.listen(PORT, () => {
-    console.log(`Backend server running on http://localhost:${PORT}`);
+    logger.info('[SERVER START]', `Listening on port ${PORT}`);
   });
 }
 
 startServer().catch((error) => {
-  console.error('Failed to start backend server:', error);
+  logger.error('[ERROR]', 'Failed to start backend server:', error);
   process.exit(1);
 });

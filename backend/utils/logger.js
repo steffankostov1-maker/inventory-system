@@ -1,25 +1,31 @@
 const DEBUG = false;
 
+function writeToConsole(method, args) {
+  console[method](...args);
+}
+
 const logger = {
   info: (...args) => {
-    if (DEBUG) console.log(...args);
+    writeToConsole('log', args);
   },
 
   debug: (...args) => {
-    if (DEBUG) console.log(...args);
+    if (DEBUG) {
+      writeToConsole('log', ['[DEBUG]', ...args]);
+    }
   },
 
   warn: (...args) => {
-    console.warn(...args);
+    writeToConsole('warn', args);
   },
 
   error: (...args) => {
-    console.error(...args);
+    writeToConsole('error', args);
   },
 
   success: (...args) => {
-    console.log(...args); // always show success lightly
-  }
+    writeToConsole('log', args);
+  },
 };
 
 module.exports = logger;

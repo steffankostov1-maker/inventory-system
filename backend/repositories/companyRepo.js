@@ -53,7 +53,10 @@ function normalizeCompany(company) {
     EIK: company.EIK ?? null,
     representative: String(company.representative || '').trim(),
     pointOfContact: String(company.pointOfContact || '').trim(),
-    telephoneNumber: company.telephoneNumber ?? null,
+    telephoneNumber:
+      company.telephoneNumber != null && String(company.telephoneNumber).trim() !== ''
+        ? String(company.telephoneNumber).trim()
+        : null,
     rentedProperties: Array.isArray(company.rentedProperties)
       ? [...new Set(company.rentedProperties.filter(Boolean))]
       : [],

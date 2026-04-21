@@ -4,7 +4,7 @@ const {
   getAllCompanies,
 } = require('../repositories/companyRepo');
 
-console.log('companies route loaded');
+
 
 const router = express.Router();
 

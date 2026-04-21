@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ClientCreateModal from '../../../components/clients/ClientCreateModal.jsx'
 import parkingFormConfig from '../../../config/forms/parkingForm.config.js'
 
 const initialForm = {
@@ -15,6 +16,15 @@ const initialForm = {
   paymentCycleDays: '',
 }
 
+const firstColumnFieldNames = [
+  'tenantId',
+  'parkingSpotId',
+  'contractType',
+  'isIndefinite',
+  'startDate',
+  'endDate',
+]
+
 function ParkingRelationForm({ selectedRelationType, onCancel }) {
   const [companies, setCompanies] = useState([])
   const [parkingSpots, setParkingSpots] = useState([])
@@ -24,6 +34,7 @@ function ParkingRelationForm({ selectedRelationType, onCancel }) {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [isClientModalOpen, setIsClientModalOpen] = useState(false)
 
   useEffect(() => {
     setForm((current) => ({
@@ -69,6 +80,24 @@ function ParkingRelationForm({ selectedRelationType, onCancel }) {
     }
   }, [])
 
+  async function loadCompanies(selectedCompanyId) {
+    const companiesResponse = await fetch('http://localhost:3001/api/companies')
+
+    if (!companiesResponse.ok) {
+      throw new Error('Failed to load from data.')
+    }
+
+    const companiesData = await companiesResponse.json()
+    setCompanies(Array.isArray(companiesData) ? companiesData : [])
+
+    if (selectedCompanyId) {
+      setForm((current) => ({
+        ...current,
+        tenantId: selectedCompanyId,
+      }))
+    }
+  }
+
   function handleFieldChange(event) {
     const { name, value, type, checked } = event.target
 
@@ -95,6 +124,24 @@ function ParkingRelationForm({ selectedRelationType, onCancel }) {
     })
     setErrorMessage('')
     onCancel?.()
+  }
+
+  function handleOpenClientModal() {
+    setIsClientModalOpen(true)
+  }
+
+  function handleCloseClientModal() {
+    setIsClientModalOpen(false)
+  }
+
+  async function handleClientCreated(createdCompany) {
+    try {
+      await loadCompanies(createdCompany.id)
+      setIsClientModalOpen(false)
+    } catch (error) {
+      setErrorMessage(error.message)
+      setIsClientModalOpen(false)
+    }
   }
 
   async function handleSubmit(event) {
@@ -132,8 +179,7 @@ function ParkingRelationForm({ selectedRelationType, onCancel }) {
         throw new Error('Неуспешно записване на договора.')
       }
 
-      const createdRelation = await response.json()
-      console.log(createdRelation)
+      await response.json()
       setForm({
         ...initialForm,
         mainType: selectedRelationType || 'Паркинг',
@@ -167,6 +213,89 @@ function ParkingRelationForm({ selectedRelationType, onCancel }) {
     }))
   }
 
+  function renderField(field) {
+    if (field.name === 'endDate' && form.isIndefinite) {
+      return null
+    }
+
+    if (field.type === 'checkbox') {
+      return (
+        <label key={field.name} style={styles.checkboxRow}>
+          <input
+            name={field.name}
+            type="checkbox"
+            checked={form[field.name]}
+            onChange={handleFieldChange}
+          />
+          <span style={styles.label}>{field.label}</span>
+        </label>
+      )
+    }
+
+    if (field.type === 'dropdown') {
+      const options = getDropdownOptions(field)
+
+      return (
+        <label key={field.name} style={styles.field}>
+          <span style={styles.label}>{field.label}</span>
+          <select
+            name={field.name}
+            value={form[field.name]}
+            onChange={handleFieldChange}
+            style={styles.input}
+            required={field.required}
+          >
+            {field.placeholder ? <option value="">{field.placeholder}</option> : null}
+            {options.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+          {field.name === 'tenantId' ? (
+            <button
+              style={styles.inlineClientButton}
+              type="button"
+              onClick={handleOpenClientModal}
+              onMouseEnter={(event) => {
+                event.currentTarget.style.textDecoration = 'underline'
+              }}
+              onMouseLeave={(event) => {
+                event.currentTarget.style.textDecoration = 'none'
+              }}
+            >
+              {'+Добави нов клиент'}
+            </button>
+          ) : null}
+        </label>
+      )
+    }
+
+    return (
+      <label key={field.name} style={styles.field}>
+        <span style={styles.label}>{field.label}</span>
+        <input
+          name={field.name}
+          type={field.type}
+          value={form[field.name]}
+          onChange={handleFieldChange}
+          style={styles.input}
+          required={field.required && !(field.name === 'endDate' && form.isIndefinite)}
+          min={field.min}
+          step={field.step}
+          placeholder={field.placeholder}
+        />
+      </label>
+    )
+  }
+
+  const firstColumnFields = parkingFormConfig.fields.filter((field) =>
+    firstColumnFieldNames.includes(field.name),
+  )
+  const secondColumnFields = parkingFormConfig.fields.filter(
+    (field) => !firstColumnFieldNames.includes(field.name),
+  )
+
   return (
     <div style={styles.modal} role="dialog" aria-modal="true">
       <div style={styles.header}>
@@ -174,68 +303,10 @@ function ParkingRelationForm({ selectedRelationType, onCancel }) {
       </div>
 
       <form style={styles.form} onSubmit={handleSubmit}>
-        {parkingFormConfig.fields.map((field) => {
-          if (field.name === 'endDate' && form.isIndefinite) {
-            return null
-          }
-
-          if (field.type === 'checkbox') {
-            return (
-              <label key={field.name} style={styles.checkboxRow}>
-                <input
-                  name={field.name}
-                  type="checkbox"
-                  checked={form[field.name]}
-                  onChange={handleFieldChange}
-                />
-                <span style={styles.label}>{field.label}</span>
-              </label>
-            )
-          }
-
-          if (field.type === 'dropdown') {
-            const options = getDropdownOptions(field)
-
-            return (
-              <label key={field.name} style={styles.field}>
-                <span style={styles.label}>{field.label}</span>
-                <select
-                  name={field.name}
-                  value={form[field.name]}
-                  onChange={handleFieldChange}
-                  style={styles.input}
-                  required={field.required}
-                >
-                  {field.placeholder ? (
-                    <option value="">{field.placeholder}</option>
-                  ) : null}
-                  {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )
-          }
-
-          return (
-            <label key={field.name} style={styles.field}>
-              <span style={styles.label}>{field.label}</span>
-              <input
-                name={field.name}
-                type={field.type}
-                value={form[field.name]}
-                onChange={handleFieldChange}
-                style={styles.input}
-                required={field.required && !(field.name === 'endDate' && form.isIndefinite)}
-                min={field.min}
-                step={field.step}
-                placeholder={field.placeholder}
-              />
-            </label>
-          )
-        })}
+        <div style={styles.fieldsGrid}>
+          <div style={styles.fieldsColumn}>{firstColumnFields.map(renderField)}</div>
+          <div style={styles.fieldsColumn}>{secondColumnFields.map(renderField)}</div>
+        </div>
 
         {errorMessage ? <div style={styles.error}>{errorMessage}</div> : null}
 
@@ -253,14 +324,22 @@ function ParkingRelationForm({ selectedRelationType, onCancel }) {
           </button>
         </div>
       </form>
+
+      {isClientModalOpen ? (
+        <ClientCreateModal
+          onCancel={handleCloseClientModal}
+          onSuccess={handleClientCreated}
+        />
+      ) : null}
     </div>
   )
 }
 
 const styles = {
   modal: {
-    width: '100%',
-    maxWidth: '480px',
+    width: '90vw',
+    minWidth: '640px',
+    maxWidth: '880px',
     backgroundColor: '#ffffff',
     borderRadius: '16px',
     boxShadow: '0 24px 80px rgba(15, 23, 42, 0.2)',
@@ -282,6 +361,16 @@ const styles = {
     flexDirection: 'column',
     gap: '16px',
   },
+  fieldsGrid: {
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+    gap: '16px',
+  },
+  fieldsColumn: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '16px',
+  },
   field: {
     display: 'flex',
     flexDirection: 'column',
@@ -299,6 +388,18 @@ const styles = {
     padding: '0 12px',
     fontSize: '15px',
     boxSizing: 'border-box',
+  },
+  inlineClientButton: {
+    alignSelf: 'flex-start',
+    padding: 0,
+    marginTop: '2px',
+    border: 'none',
+    background: 'transparent',
+    color: '#2563eb',
+    fontSize: '13px',
+    fontWeight: 600,
+    cursor: 'pointer',
+    textDecoration: 'none',
   },
   checkboxRow: {
     display: 'flex',

@@ -1,11 +1,16 @@
 const express = require('express');
+const logger = require('../utils/logger');
 const {
   createParkingRelation,
   createPavilionRelation,
+  createSWarehouseRelation,
+  createWarehouseRelation,
   createRelation,
   getAllRelations,
   getParkingRelations,
   getPavilionRelations,
+  getSWarehouseRelations,
+  updateRelationContractCancellation,
 } = require('../repositories/relationRepo');
 
 
@@ -39,6 +44,15 @@ router.get('/pavilion', async (req, res) => {
   }
 });
 
+router.get('/s-warehouse', async (req, res) => {
+  try {
+    const relations = await getSWarehouseRelations();
+    res.json(relations);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 router.post('/', async (req, res) => {
   try {
     const nextRelation = await createRelation(req.body);
@@ -47,7 +61,8 @@ router.post('/', async (req, res) => {
     const statusCode =
       error.message === 'Relation already exists.'
         ? 409
-        : error.message === 'Unknown relation type.'
+        : error.message === 'Unknown relation type.' ||
+            error.message.startsWith('Missing required fields:')
           ? 400
           : 500;
 
@@ -63,7 +78,8 @@ router.post('/parking', async (req, res) => {
     const statusCode =
       error.message === 'Relation already exists.'
         ? 409
-        : error.message === 'Unknown relation type.'
+        : error.message === 'Unknown relation type.' ||
+            error.message.startsWith('Missing required fields:')
           ? 400
           : 500;
 
@@ -73,20 +89,74 @@ router.post('/parking', async (req, res) => {
 
 router.post('/pavilion', async (req, res) => {
   try {
-    console.log('1 RAW BODY', req.body);
-    console.log('🔥🔥🔥 NEW ROUTE HIT 🔥🔥🔥');
-      console.log('👉 BEFORE createPavilionRelation');
     const nextRelation = await createPavilionRelation(req.body);
-     console.log('👉 AFTER createPavilionRelation');
     res.status(201).json(nextRelation);
   } catch (error) {
     const statusCode =
       error.message === 'Relation already exists.'
         ? 409
-        : error.message === 'Unknown relation type.'
+        : error.message === 'Unknown relation type.' ||
+            error.message.startsWith('Missing required fields:')
           ? 400
           : 500;
 
+    res.status(statusCode).json({ message: error.message });
+  }
+});
+
+router.post('/s-warehouse', async (req, res) => {
+  try {
+    const nextRelation = await createSWarehouseRelation(req.body);
+    res.status(201).json(nextRelation);
+  } catch (error) {
+    const statusCode =
+      error.message === 'Relation already exists.'
+        ? 409
+        : error.message === 'Unknown relation type.' ||
+            error.message.startsWith('Missing required fields:')
+          ? 400
+          : 500;
+
+    res.status(statusCode).json({ message: error.message });
+  }
+});
+
+router.post('/warehouse', async (req, res) => {
+  try {
+    const nextRelation = await createWarehouseRelation(req.body);
+    res.status(201).json(nextRelation);
+  } catch (error) {
+    const statusCode =
+      error.message === 'Relation already exists.'
+        ? 409
+        : error.message === 'Unknown relation type.' ||
+            error.message.startsWith('Missing required fields:')
+          ? 400
+          : 500;
+
+    res.status(statusCode).json({ message: error.message });
+  }
+});
+
+router.put('/:id/contract-cancellation', async (req, res) => {
+  try {
+    if (req.body?.active && !req.body?.endDate) {
+      return res.status(400).json({
+        message: 'Крайната дата е задължителна.',
+      });
+    }
+
+    const updatedRelation = await updateRelationContractCancellation(req.params.id, {
+      active: Boolean(req.body?.active),
+      startDate: req.body?.active ? new Date().toISOString() : null,
+      endDate: req.body?.active ? req.body?.endDate || null : null,
+      description: req.body?.active ? req.body?.description || '' : '',
+    });
+
+    logger.info('[RELATION UPDATED]', updatedRelation.id, 'contractCancellation');
+    res.json(updatedRelation);
+  } catch (error) {
+    const statusCode = error.message === 'Relation not found.' ? 404 : 500;
     res.status(statusCode).json({ message: error.message });
   }
 });

@@ -35,6 +35,11 @@ const pavilionFormConfig = {
       required: true,
     },
     {
+      name: 'indexation',
+      label: 'Индексира се:',
+      type: 'checkbox',
+    },
+    {
       name: 'tariffVAT',
       type: 'number',
       label: 'Тарифа с ДДС',
@@ -54,14 +59,6 @@ const pavilionFormConfig = {
       name: 'hygieneFeeVAT',
       type: 'number',
       label: 'Хигиенни разходи',
-      required: true,
-      min: 0,
-      step: '0.01',
-    },
-    {
-      name: 'hygieneFeeNoVAT',
-      type: 'number',
-      label: 'Хигиенни разходи без ДДС',
       required: true,
       min: 0,
       step: '0.01',

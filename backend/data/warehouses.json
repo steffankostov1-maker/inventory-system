@@ -1,255 +1,209 @@
 [
   {
     "id": "WH01",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH02",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH03",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH04",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH05",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH06",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH07",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH08",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH09",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH10",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH11",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH12",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH13",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH14",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH15",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH16",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH17",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH18",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH19",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH20",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH21",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH22",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   },
   {
     "id": "WH23",
-    "rentedBy": "",
-    "priceWithVAT": null,
-    "waterFee": null,
-    "hygieneFee": null,
-    "indexation": null,
     "startDate": null,
-    "endDate": null,
-    "paymentDate": null
+    "coordinates": {
+      "X": 0,
+      "Y": 0
+    },
+    "busy": false
   }
 ]

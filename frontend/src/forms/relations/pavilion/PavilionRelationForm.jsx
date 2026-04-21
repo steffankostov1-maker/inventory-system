@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ClientCreateModal from '../../../components/clients/ClientCreateModal.jsx'
 import pavilionFormConfig from '../../../config/forms/pavilionForm.config.js'
 
 const initialForm = {
@@ -11,13 +12,21 @@ const initialForm = {
   tariffVAT: '',
   waterFeeVAT: '',
   hygieneFeeVAT: '',
-  hygieneFeeNoVAT: '',
   paymentDate: '',
-  indexation: null,
+  indexation: false,
   tags: [],
   lastIndexationUpdateDate: null,
   tariffChangeDate: null,
 }
+
+const firstColumnFieldNames = [
+  'tenantId',
+  'pavilionId',
+  'isIndefinite',
+  'startDate',
+  'endDate',
+  'indexation',
+]
 
 function PavilionRelationForm({ selectedRelationType, onCancel }) {
   const [companies, setCompanies] = useState([])
@@ -28,6 +37,7 @@ function PavilionRelationForm({ selectedRelationType, onCancel }) {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [isClientModalOpen, setIsClientModalOpen] = useState(false)
 
   useEffect(() => {
     setForm((current) => ({
@@ -73,15 +83,40 @@ function PavilionRelationForm({ selectedRelationType, onCancel }) {
     }
   }, [])
 
+  async function loadCompanies(selectedCompanyId) {
+    const companiesResponse = await fetch('http://localhost:3001/api/companies')
+
+    if (!companiesResponse.ok) {
+      throw new Error('Failed to load from data.')
+    }
+
+    const companiesData = await companiesResponse.json()
+    setCompanies(Array.isArray(companiesData) ? companiesData : [])
+
+    if (selectedCompanyId) {
+      setForm((current) => ({
+        ...current,
+        tenantId: selectedCompanyId,
+      }))
+    }
+  }
+
   function handleFieldChange(event) {
     const { name, value, type, checked } = event.target
 
     setForm((current) => {
       if (type === 'checkbox') {
+        if (name === 'isIndefinite') {
+          return {
+            ...current,
+            [name]: checked,
+            endDate: checked ? '' : current.endDate,
+          }
+        }
+
         return {
           ...current,
           [name]: checked,
-          endDate: checked ? '' : current.endDate,
         }
       }
 
@@ -99,6 +134,24 @@ function PavilionRelationForm({ selectedRelationType, onCancel }) {
     })
     setErrorMessage('')
     onCancel?.()
+  }
+
+  function handleOpenClientModal() {
+    setIsClientModalOpen(true)
+  }
+
+  function handleCloseClientModal() {
+    setIsClientModalOpen(false)
+  }
+
+  async function handleClientCreated(createdCompany) {
+    try {
+      await loadCompanies(createdCompany.id)
+      setIsClientModalOpen(false)
+    } catch (error) {
+      setErrorMessage(error.message)
+      setIsClientModalOpen(false)
+    }
   }
 
   async function handleSubmit(event) {
@@ -122,11 +175,20 @@ function PavilionRelationForm({ selectedRelationType, onCancel }) {
           startDate: form.startDate,
           endDate: form.isIndefinite ? '' : form.endDate || '',
           tariffVAT: Number(form.tariffVAT),
+          tariffNoVAT: form.tariffVAT
+            ? Math.round((Number(form.tariffVAT) / 1.2) * 100) / 100
+            : 0,
           waterFeeVAT: Number(form.waterFeeVAT),
+          waterFeeNoVAT: form.waterFeeVAT
+            ? Math.round((Number(form.waterFeeVAT) / 1.2) * 100) / 100
+            : 0,
           hygieneFeeVAT: Number(form.hygieneFeeVAT),
-          hygieneFeeNoVAT: Number(form.hygieneFeeNoVAT),
+          hygieneFeeNoVAT: form.hygieneFeeVAT
+            ? Math.round((Number(form.hygieneFeeVAT) / 1.2) * 100) / 100
+            : 0,
           paymentDate: Number(form.paymentDate),
-          indexation: null,
+          indexation: Boolean(form.indexation),
+          currentIndexation: null,
           tags: [],
           lastIndexationUpdateDate: null,
           tariffChangeDate: today,
@@ -137,8 +199,7 @@ function PavilionRelationForm({ selectedRelationType, onCancel }) {
         throw new Error('Неуспешно записване на договора.')
       }
 
-      const createdRelation = await response.json()
-      console.log(createdRelation)
+      await response.json()
       setForm({
         ...initialForm,
         mainContractType: selectedRelationType || 'Павилион',
@@ -169,6 +230,103 @@ function PavilionRelationForm({ selectedRelationType, onCancel }) {
     return []
   }
 
+  function renderField(field) {
+    if (field.name === 'endDate' && form.isIndefinite) {
+      return null
+    }
+
+    if (field.type === 'checkbox') {
+      if (field.name === 'indexation') {
+        return (
+          <label key={field.name} style={styles.checkboxRowReversed}>
+            <span style={styles.label}>{field.label}</span>
+            <input
+              name={field.name}
+              type="checkbox"
+              checked={Boolean(form.indexation)}
+              onChange={handleFieldChange}
+            />
+          </label>
+        )
+      }
+
+      return (
+        <label key={field.name} style={styles.checkboxRow}>
+          <input
+            name={field.name}
+            type="checkbox"
+            checked={Boolean(form[field.name])}
+            onChange={handleFieldChange}
+          />
+          <span style={styles.label}>{field.label}</span>
+        </label>
+      )
+    }
+
+    if (field.type === 'dropdown') {
+      const options = getDropdownOptions(field)
+
+      return (
+        <label key={field.name} style={styles.field}>
+          <span style={styles.label}>{field.label}</span>
+          <select
+            name={field.name}
+            value={form[field.name]}
+            onChange={handleFieldChange}
+            style={styles.input}
+            required={field.required}
+          >
+            {field.placeholder ? <option value="">{field.placeholder}</option> : null}
+            {options.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+          {field.name === 'tenantId' ? (
+            <button
+              style={styles.inlineClientButton}
+              type="button"
+              onClick={handleOpenClientModal}
+              onMouseEnter={(event) => {
+                event.currentTarget.style.textDecoration = 'underline'
+              }}
+              onMouseLeave={(event) => {
+                event.currentTarget.style.textDecoration = 'none'
+              }}
+            >
+              {'+Добави нов клиент'}
+            </button>
+          ) : null}
+        </label>
+      )
+    }
+
+    return (
+      <label key={field.name} style={styles.field}>
+        <span style={styles.label}>{field.label}</span>
+        <input
+          name={field.name}
+          type={field.type}
+          value={form[field.name]}
+          onChange={handleFieldChange}
+          style={styles.input}
+          required={field.required && !(field.name === 'endDate' && form.isIndefinite)}
+          min={field.min}
+          step={field.step}
+          placeholder={field.placeholder}
+        />
+      </label>
+    )
+  }
+
+  const firstColumnFields = pavilionFormConfig.fields.filter((field) =>
+    firstColumnFieldNames.includes(field.name),
+  )
+  const secondColumnFields = pavilionFormConfig.fields.filter(
+    (field) => !firstColumnFieldNames.includes(field.name),
+  )
+
   return (
     <div style={styles.modal} role="dialog" aria-modal="true">
       <div style={styles.header}>
@@ -176,66 +334,10 @@ function PavilionRelationForm({ selectedRelationType, onCancel }) {
       </div>
 
       <form style={styles.form} onSubmit={handleSubmit}>
-        {pavilionFormConfig.fields.map((field) => {
-          if (field.name === 'endDate' && form.isIndefinite) {
-            return null
-          }
-
-          if (field.type === 'checkbox') {
-            return (
-              <label key={field.name} style={styles.checkboxRow}>
-                <input
-                  name={field.name}
-                  type="checkbox"
-                  checked={form[field.name]}
-                  onChange={handleFieldChange}
-                />
-                <span style={styles.label}>{field.label}</span>
-              </label>
-            )
-          }
-
-          if (field.type === 'dropdown') {
-            const options = getDropdownOptions(field)
-
-            return (
-              <label key={field.name} style={styles.field}>
-                <span style={styles.label}>{field.label}</span>
-                <select
-                  name={field.name}
-                  value={form[field.name]}
-                  onChange={handleFieldChange}
-                  style={styles.input}
-                  required={field.required}
-                >
-                  {field.placeholder ? <option value="">{field.placeholder}</option> : null}
-                  {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )
-          }
-
-          return (
-            <label key={field.name} style={styles.field}>
-              <span style={styles.label}>{field.label}</span>
-              <input
-                name={field.name}
-                type={field.type}
-                value={form[field.name]}
-                onChange={handleFieldChange}
-                style={styles.input}
-                required={field.required && !(field.name === 'endDate' && form.isIndefinite)}
-                min={field.min}
-                step={field.step}
-                placeholder={field.placeholder}
-              />
-            </label>
-          )
-        })}
+        <div style={styles.fieldsGrid}>
+          <div style={styles.fieldsColumn}>{firstColumnFields.map(renderField)}</div>
+          <div style={styles.fieldsColumn}>{secondColumnFields.map(renderField)}</div>
+        </div>
 
         {errorMessage ? <div style={styles.error}>{errorMessage}</div> : null}
 
@@ -253,14 +355,22 @@ function PavilionRelationForm({ selectedRelationType, onCancel }) {
           </button>
         </div>
       </form>
+
+      {isClientModalOpen ? (
+        <ClientCreateModal
+          onCancel={handleCloseClientModal}
+          onSuccess={handleClientCreated}
+        />
+      ) : null}
     </div>
   )
 }
 
 const styles = {
   modal: {
-    width: '100%',
-    maxWidth: '480px',
+    width: '90vw',
+    minWidth: '640px',
+    maxWidth: '880px',
     backgroundColor: '#ffffff',
     borderRadius: '16px',
     boxShadow: '0 24px 80px rgba(15, 23, 42, 0.2)',
@@ -278,6 +388,16 @@ const styles = {
     color: '#111827',
   },
   form: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '16px',
+  },
+  fieldsGrid: {
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+    gap: '16px',
+  },
+  fieldsColumn: {
     display: 'flex',
     flexDirection: 'column',
     gap: '16px',
@@ -300,10 +420,28 @@ const styles = {
     fontSize: '15px',
     boxSizing: 'border-box',
   },
+  inlineClientButton: {
+    alignSelf: 'flex-start',
+    padding: 0,
+    marginTop: '2px',
+    border: 'none',
+    background: 'transparent',
+    color: '#2563eb',
+    fontSize: '13px',
+    fontWeight: 600,
+    cursor: 'pointer',
+    textDecoration: 'none',
+  },
   checkboxRow: {
     display: 'flex',
     alignItems: 'center',
     gap: '10px',
+  },
+  checkboxRowReversed: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '12px',
   },
   error: {
     color: '#b91c1c',

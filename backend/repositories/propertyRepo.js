@@ -6,22 +6,22 @@ const propertyConfigs = {
   warehouses: {
     filePath: path.join(__dirname, '..', 'data', 'warehouses.json'),
     prefix: 'WH',
-    schema: normalizeWarehouseLikeProperty,
+    schema: normalizeProperty,
   },
   's-warehouses': {
     filePath: path.join(__dirname, '..', 'data', 's-warehouses.json'),
     prefix: 'SWH',
-    schema: normalizeWarehouseLikeProperty,
+    schema: normalizeProperty,
   },
   pavilions: {
     filePath: path.join(__dirname, '..', 'data', 'pavilions.json'),
     prefix: 'PA',
-    schema: normalizeWarehouseLikeProperty,
+    schema: normalizeProperty,
   },
   parking: {
     filePath: path.join(__dirname, '..', 'data', 'parking.json'),
     prefix: 'PS',
-    schema: normalizeParkingProperty,
+    schema: normalizeProperty,
   },
 };
 
@@ -60,42 +60,23 @@ function normalizeProperties(items, prefix, schemaNormalizer) {
     }));
 }
 
-function normalizeWarehouseLikeProperty(property) {
+function normalizeProperty(property) {
   return {
     id: String(property.id || '').trim(),
-    rentedBy: String(property.rentedBy || '').trim(),
-    priceWithVAT: parseNullableNumber(property.priceWithVAT),
-    waterFee: parseNullableNumber(property.waterFee),
-    hygieneFee: parseNullableNumber(property.hygieneFee),
-    indexation: parseNullableNumber(property.indexation),
-    startDate: property.startDate || null,
-    endDate: property.endDate || null,
-    paymentDate: property.paymentDate ?? null,
+    startDate: property.startDate ?? null,
+    coordinates: normalizeCoordinates(property.coordinates),
+    busy: Boolean(property.busy),
   };
 }
 
-function normalizeParkingProperty(property) {
+function normalizeCoordinates(coordinates) {
+  const normalizedX = Number(coordinates && coordinates.X);
+  const normalizedY = Number(coordinates && coordinates.Y);
+
   return {
-    id: String(property.id || '').trim(),
-    type: String(property.type || '').trim(),
-    priceWithVAT: parseNullableNumber(property.priceWithVAT),
-    hygieneFee: parseNullableNumber(property.hygieneFee),
-    indexation: parseNullableNumber(property.indexation),
-    startDate: property.startDate || null,
-    endDate: property.endDate || null,
-    rentedBy: String(property.rentedBy || '').trim(),
-    cycle: property.cycle ?? null,
-    service: String(property.service || '').trim(),
+    X: Number.isFinite(normalizedX) ? normalizedX : 0,
+    Y: Number.isFinite(normalizedY) ? normalizedY : 0,
   };
-}
-
-function parseNullableNumber(value) {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-
-  const parsedValue = Number(value);
-  return Number.isNaN(parsedValue) ? null : parsedValue;
 }
 
 function dedupeById(items) {

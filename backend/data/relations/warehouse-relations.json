@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "RE08",
+    "tenantId": "CO01",
+    "warehouseId": "WH17",
+    "mainContractType": "Склад",
+    "isIndefinite": true,
+    "startDate": "2026-04-25",
+    "endDate": "",
+    "tariffVAT": 1200,
+    "tariffNoVAT": 1000,
+    "waterFeeVAT": 120,
+    "waterFeeNoVAT": 100,
+    "hygieneFeeVAT": 10,
+    "hygieneFeeNoVAT": 8.33,
+    "paymentDate": 1,
+    "indexation": true,
+    "currentIndexation": null,
+    "tags": [],
+    "lastIndexationUpdateDate": null,
+    "tariffChangeDate": "2026-04-18",
+    "createDate": "2026-04-18",
+    "contractCancellation": {
+      "active": false,
+      "startDate": null,
+      "endDate": null,
+      "description": ""
+    }
+  }
+]

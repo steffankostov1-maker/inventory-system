@@ -7,7 +7,7 @@ const relationsDataPath = path.join(__dirname, '..', '..', 'data', 'relations');
 const relationFiles = [
   path.join(relationsDataPath, 'parkingRelations.json'),
   path.join(relationsDataPath, 'pavilionRelations.json'),
-  path.join(relationsDataPath, 's-warehouse-relations.json'),
+  path.join(relationsDataPath, 's-warehouses-relations.json'),
   path.join(relationsDataPath, 'warehouse-relations.json'),
 ];
 

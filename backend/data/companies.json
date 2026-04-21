@@ -1,12 +1,22 @@
 [
   {
     "id": "CO01",
-    "companyName": "",
-    "EIK": null,
-    "representative": "",
-    "pointOfContact": "",
-    "telephoneNumber": null,
+    "companyName": "Портокалови фрешове",
+    "EIK": "18272631",
+    "representative": "Иван Иванов",
+    "pointOfContact": "Мария Неделчева",
+    "telephoneNumber": "0877551231",
     "rentedProperties": [],
-    "paymentType": ""
+    "paymentType": "Брой"
+  },
+  {
+    "id": "CO02",
+    "companyName": "Ябълкови фрешове",
+    "EIK": "12918251",
+    "representative": "Стоян Стоянов",
+    "pointOfContact": "Иван Иванов",
+    "telephoneNumber": "0871237122",
+    "rentedProperties": [],
+    "paymentType": "Брой"
   }
 ]

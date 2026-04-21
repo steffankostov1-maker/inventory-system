@@ -1,4 +1,14 @@
-const relationTypes = ['Паркинг', 'Павилион', 'С-склад', 'Склад']
+export const RELATION_TYPE_PARKING = '\u041f\u0430\u0440\u043a\u0438\u043d\u0433'
+export const RELATION_TYPE_PAVILION = '\u041f\u0430\u0432\u0438\u043b\u0438\u043e\u043d'
+export const RELATION_TYPE_SMALL_WAREHOUSE = '\u0421-\u0441\u043a\u043b\u0430\u0434'
+export const RELATION_TYPE_WAREHOUSE = '\u0421\u043a\u043b\u0430\u0434'
+
+const relationTypes = [
+  RELATION_TYPE_PARKING,
+  RELATION_TYPE_PAVILION,
+  RELATION_TYPE_SMALL_WAREHOUSE,
+  RELATION_TYPE_WAREHOUSE,
+]
 
 function RelationTypeDropdown({ selectedRelationType, onClose, onSelect }) {
   return (
@@ -12,7 +22,7 @@ function RelationTypeDropdown({ selectedRelationType, onClose, onSelect }) {
       >
         <div style={styles.header}>
           <h2 id="relation-type-title" style={styles.title}>
-            Избери тип договор
+            {'\u0418\u0437\u0431\u0435\u0440\u0438 \u0442\u0438\u043f \u0434\u043e\u0433\u043e\u0432\u043e\u0440'}
           </h2>
           <button style={styles.closeButton} onClick={onClose} type="button">
             x
@@ -47,7 +57,9 @@ const styles = {
   overlay: {
     position: 'fixed',
     inset: 0,
-    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+    zIndex: 1000,
+    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    backdropFilter: 'blur(4px)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
