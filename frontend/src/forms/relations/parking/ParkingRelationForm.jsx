@@ -11,8 +11,6 @@ const initialForm = {
   startDate: '',
   endDate: '',
   tariffWithVAT: '',
-  hygieneFeeVAT: '',
-  hygieneFeeNoVAT: '',
   paymentCycleDays: '',
 }
 
@@ -23,6 +21,8 @@ const firstColumnFieldNames = [
   'isIndefinite',
   'startDate',
   'endDate',
+  'paymentCycleDays',
+  'tariffWithVAT',
 ]
 
 function ParkingRelationForm({ selectedRelationType, onCancel }) {
@@ -164,8 +164,6 @@ function ParkingRelationForm({ selectedRelationType, onCancel }) {
           startDate: form.startDate,
           endDate: form.isIndefinite ? '' : form.endDate || '',
           tariffWithVAT: Number(form.tariffWithVAT),
-          hygieneFeeVAT: Number(form.hygieneFeeVAT),
-          hygieneFeeNoVAT: Number(form.hygieneFeeNoVAT),
           paymentCycleDays: form.paymentCycleDays
             ? Number(form.paymentCycleDays)
             : null,
@@ -289,13 +287,6 @@ function ParkingRelationForm({ selectedRelationType, onCancel }) {
     )
   }
 
-  const firstColumnFields = parkingFormConfig.fields.filter((field) =>
-    firstColumnFieldNames.includes(field.name),
-  )
-  const secondColumnFields = parkingFormConfig.fields.filter(
-    (field) => !firstColumnFieldNames.includes(field.name),
-  )
-
   return (
     <div style={styles.modal} role="dialog" aria-modal="true">
       <div style={styles.header}>
@@ -304,8 +295,13 @@ function ParkingRelationForm({ selectedRelationType, onCancel }) {
 
       <form style={styles.form} onSubmit={handleSubmit}>
         <div style={styles.fieldsGrid}>
-          <div style={styles.fieldsColumn}>{firstColumnFields.map(renderField)}</div>
-          <div style={styles.fieldsColumn}>{secondColumnFields.map(renderField)}</div>
+          {parkingFormConfig.fields
+            .filter((field) => !['hygieneFeeVAT', 'hygieneFeeNoVAT'].includes(field.name))
+            .sort(
+              (left, right) =>
+                firstColumnFieldNames.indexOf(left.name) - firstColumnFieldNames.indexOf(right.name),
+            )
+            .map(renderField)}
         </div>
 
         {errorMessage ? <div style={styles.error}>{errorMessage}</div> : null}
@@ -362,11 +358,6 @@ const styles = {
     gap: '16px',
   },
   fieldsGrid: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '16px',
-  },
-  fieldsColumn: {
     display: 'flex',
     flexDirection: 'column',
     gap: '16px',

@@ -1,0 +1,1235 @@
+{
+  "uploadedAt": "2026-04-26T07:36:44.809Z",
+  "warehouses": [
+    {
+      "name": "WH1",
+      "price": 255
+    },
+    {
+      "name": "WH2",
+      "price": 4
+    },
+    {
+      "name": "WH3",
+      "price": 46
+    },
+    {
+      "name": "WH4",
+      "price": 29.5
+    },
+    {
+      "name": "WH5",
+      "price": 81
+    },
+    {
+      "name": "WH6",
+      "price": 126.5
+    },
+    {
+      "name": "WH7",
+      "price": 71
+    },
+    {
+      "name": "WH8",
+      "price": 93.5
+    },
+    {
+      "name": "WH9",
+      "price": 39
+    },
+    {
+      "name": "WH10",
+      "price": 39.5
+    },
+    {
+      "name": "WH11",
+      "price": 147.5
+    },
+    {
+      "name": "WH12",
+      "price": 31.5
+    },
+    {
+      "name": "WH13",
+      "price": 301
+    },
+    {
+      "name": "WH14",
+      "price": 12.5
+    },
+    {
+      "name": "WH15",
+      "price": 20
+    },
+    {
+      "name": "WH16",
+      "price": 163.5
+    },
+    {
+      "name": "WH17",
+      "price": 0
+    },
+    {
+      "name": "WH18",
+      "price": 15
+    },
+    {
+      "name": "WH19",
+      "price": 103
+    },
+    {
+      "name": "WH20",
+      "price": 0
+    },
+    {
+      "name": "WH21",
+      "price": 42
+    },
+    {
+      "name": "WH22",
+      "price": 198.5
+    },
+    {
+      "name": "WH23",
+      "price": 183
+    }
+  ],
+  "pavilions": [
+    {
+      "name": "PA24",
+      "price": 0.5
+    },
+    {
+      "name": "PA25",
+      "price": 1.5
+    },
+    {
+      "name": "PA26",
+      "price": 0.5
+    },
+    {
+      "name": "PA27",
+      "price": 0.5
+    },
+    {
+      "name": "PA28",
+      "price": 0
+    },
+    {
+      "name": "PA29",
+      "price": 2
+    },
+    {
+      "name": "PA30",
+      "price": 0.5
+    },
+    {
+      "name": "PA31",
+      "price": 44.5
+    },
+    {
+      "name": "PA32",
+      "price": 19.75
+    },
+    {
+      "name": "PA33",
+      "price": 19.75
+    },
+    {
+      "name": "PA34",
+      "price": 18.166666666666668
+    },
+    {
+      "name": "PA35",
+      "price": 18.166666666666668
+    },
+    {
+      "name": "PA36",
+      "price": 18.166666666666668
+    },
+    {
+      "name": "PA37",
+      "price": 0.5
+    },
+    {
+      "name": "PA38",
+      "price": 24
+    },
+    {
+      "name": "PA39",
+      "price": 13.5
+    },
+    {
+      "name": "PA40",
+      "price": 13.5
+    },
+    {
+      "name": "PA41",
+      "price": 13.5
+    },
+    {
+      "name": "PA42",
+      "price": 33.5
+    },
+    {
+      "name": "PA43",
+      "price": 7.5
+    },
+    {
+      "name": "PA44",
+      "price": 7.5
+    },
+    {
+      "name": "PA45",
+      "price": 6.5
+    },
+    {
+      "name": "PA46",
+      "price": 1.5
+    },
+    {
+      "name": "PA47",
+      "price": 7
+    },
+    {
+      "name": "PA48",
+      "price": 8.5
+    },
+    {
+      "name": "PA49",
+      "price": 9
+    },
+    {
+      "name": "PA50",
+      "price": 24.166666666666668
+    },
+    {
+      "name": "PA51",
+      "price": 24.166666666666668
+    },
+    {
+      "name": "PA52",
+      "price": 24.166666666666668
+    },
+    {
+      "name": "PA53",
+      "price": 53
+    },
+    {
+      "name": "PA54",
+      "price": 2.25
+    },
+    {
+      "name": "PA55",
+      "price": 2.25
+    },
+    {
+      "name": "PA56",
+      "price": 31.25
+    },
+    {
+      "name": "PA57",
+      "price": 31.25
+    },
+    {
+      "name": "PA58",
+      "price": 4.5
+    },
+    {
+      "name": "PA59",
+      "price": 14
+    },
+    {
+      "name": "PA60",
+      "price": 41
+    },
+    {
+      "name": "PA61",
+      "price": 10.75
+    },
+    {
+      "name": "PA62",
+      "price": 10.75
+    },
+    {
+      "name": "PA63",
+      "price": 73.5
+    },
+    {
+      "name": "PA64",
+      "price": 5.5
+    },
+    {
+      "name": "PA65",
+      "price": 30.5
+    },
+    {
+      "name": "PA66",
+      "price": 10.75
+    },
+    {
+      "name": "PA67",
+      "price": 10.75
+    },
+    {
+      "name": "PA68",
+      "price": 58.5
+    },
+    {
+      "name": "PA69",
+      "price": 17
+    },
+    {
+      "name": "PA70",
+      "price": 47
+    },
+    {
+      "name": "PA71",
+      "price": 47
+    },
+    {
+      "name": "PA72",
+      "price": 1.25
+    },
+    {
+      "name": "PA73",
+      "price": 27.25
+    },
+    {
+      "name": "PA74",
+      "price": 8.75
+    },
+    {
+      "name": "PA75",
+      "price": 46.5
+    },
+    {
+      "name": "PA76",
+      "price": 15.5
+    },
+    {
+      "name": "PA77",
+      "price": 10.5
+    },
+    {
+      "name": "PA78",
+      "price": 57.25
+    },
+    {
+      "name": "PA79",
+      "price": 69
+    },
+    {
+      "name": "PA80",
+      "price": 44.75
+    },
+    {
+      "name": "PA81",
+      "price": 13.5
+    },
+    {
+      "name": "PA82",
+      "price": 0
+    },
+    {
+      "name": "PA83",
+      "price": 8.5
+    },
+    {
+      "name": "PA84",
+      "price": 73.75
+    },
+    {
+      "name": "PA85",
+      "price": 129.5
+    },
+    {
+      "name": "PA86",
+      "price": 10.5
+    },
+    {
+      "name": "PA87",
+      "price": 135.25
+    },
+    {
+      "name": "PA88",
+      "price": 61
+    },
+    {
+      "name": "PA89",
+      "price": 9.25
+    },
+    {
+      "name": "PA90",
+      "price": 7.25
+    },
+    {
+      "name": "PA91",
+      "price": 0.5
+    },
+    {
+      "name": "PA92",
+      "price": 13.25
+    },
+    {
+      "name": "PA93",
+      "price": 17.25
+    },
+    {
+      "name": "PA94",
+      "price": 14.25
+    },
+    {
+      "name": "PA95",
+      "price": 1.75
+    },
+    {
+      "name": "PA96",
+      "price": 25.5
+    },
+    {
+      "name": "PA97",
+      "price": 34.75
+    },
+    {
+      "name": "PA98",
+      "price": 1.5
+    },
+    {
+      "name": "PA99",
+      "price": 66.5
+    },
+    {
+      "name": "PA100",
+      "price": 0.25
+    },
+    {
+      "name": "PA101",
+      "price": 0.25
+    },
+    {
+      "name": "PA102",
+      "price": 0
+    },
+    {
+      "name": "PA103",
+      "price": 0
+    },
+    {
+      "name": "PA104",
+      "price": 13.25
+    },
+    {
+      "name": "PA105",
+      "price": 114.5
+    },
+    {
+      "name": "PA106",
+      "price": 0.75
+    },
+    {
+      "name": "PA107",
+      "price": 5
+    },
+    {
+      "name": "PA108",
+      "price": 5.25
+    },
+    {
+      "name": "PA109",
+      "price": 13.25
+    },
+    {
+      "name": "PA110",
+      "price": 9.75
+    },
+    {
+      "name": "PA111",
+      "price": 4.5
+    },
+    {
+      "name": "PA112",
+      "price": 31.75
+    },
+    {
+      "name": "PA113",
+      "price": 0
+    },
+    {
+      "name": "PA114",
+      "price": 7.5
+    },
+    {
+      "name": "PA115",
+      "price": 0.25
+    },
+    {
+      "name": "PA116",
+      "price": 4.25
+    },
+    {
+      "name": "PA117",
+      "price": 6.75
+    },
+    {
+      "name": "PA118",
+      "price": 6
+    },
+    {
+      "name": "PA119",
+      "price": 0
+    },
+    {
+      "name": "PA120",
+      "price": 5.75
+    },
+    {
+      "name": "PA121",
+      "price": 3.25
+    },
+    {
+      "name": "PA122",
+      "price": 6.5
+    },
+    {
+      "name": "PA123",
+      "price": 1
+    },
+    {
+      "name": "PA124",
+      "price": 2.75
+    },
+    {
+      "name": "PA125",
+      "price": 15.75
+    },
+    {
+      "name": "PA126",
+      "price": 20
+    },
+    {
+      "name": "PA127",
+      "price": 4.5
+    },
+    {
+      "name": "PA128",
+      "price": 9.25
+    },
+    {
+      "name": "PA129",
+      "price": 48.5
+    },
+    {
+      "name": "PA130",
+      "price": 5
+    },
+    {
+      "name": "PA131",
+      "price": 1
+    },
+    {
+      "name": "PA132",
+      "price": 21.5
+    },
+    {
+      "name": "PA133",
+      "price": 4.5
+    },
+    {
+      "name": "PA134",
+      "price": 31.25
+    },
+    {
+      "name": "PA135",
+      "price": 44.75
+    },
+    {
+      "name": "PA136",
+      "price": 5
+    },
+    {
+      "name": "PA137",
+      "price": 6.5
+    },
+    {
+      "name": "PA138",
+      "price": 7
+    },
+    {
+      "name": "PA139",
+      "price": 31.25
+    },
+    {
+      "name": "PA140",
+      "price": 2
+    },
+    {
+      "name": "PA141",
+      "price": 58.5
+    },
+    {
+      "name": "PA142",
+      "price": 3.75
+    },
+    {
+      "name": "PA143",
+      "price": 3.25
+    },
+    {
+      "name": "PA144",
+      "price": 3.25
+    },
+    {
+      "name": "PA145",
+      "price": 7
+    },
+    {
+      "name": "PA146",
+      "price": 5.5
+    },
+    {
+      "name": "PA147",
+      "price": 5.5
+    },
+    {
+      "name": "PA148",
+      "price": 4.5
+    },
+    {
+      "name": "PA149",
+      "price": 2
+    },
+    {
+      "name": "PA150",
+      "price": 35
+    },
+    {
+      "name": "PA151",
+      "price": 6
+    },
+    {
+      "name": "PA152",
+      "price": 5.25
+    },
+    {
+      "name": "PA153",
+      "price": 3
+    },
+    {
+      "name": "PA154",
+      "price": 0.25
+    },
+    {
+      "name": "PA155",
+      "price": 0
+    },
+    {
+      "name": "PA156",
+      "price": 4.25
+    },
+    {
+      "name": "PA157",
+      "price": 3.75
+    },
+    {
+      "name": "PA158",
+      "price": 45
+    },
+    {
+      "name": "PA159",
+      "price": 16.25
+    },
+    {
+      "name": "PA160",
+      "price": 0
+    },
+    {
+      "name": "PA161",
+      "price": 6
+    },
+    {
+      "name": "PA162",
+      "price": 13.75
+    },
+    {
+      "name": "PA163",
+      "price": 1.5
+    },
+    {
+      "name": "PA164",
+      "price": 5.5
+    },
+    {
+      "name": "PA165",
+      "price": 20.25
+    },
+    {
+      "name": "PA166",
+      "price": 66
+    },
+    {
+      "name": "PA167",
+      "price": 48
+    },
+    {
+      "name": "PA168",
+      "price": 14.25
+    },
+    {
+      "name": "PA169",
+      "price": 2.25
+    },
+    {
+      "name": "PA170",
+      "price": 4.25
+    },
+    {
+      "name": "PA171",
+      "price": 8.25
+    },
+    {
+      "name": "PA172",
+      "price": 8.25
+    },
+    {
+      "name": "PA173",
+      "price": 0.75
+    },
+    {
+      "name": "PA174",
+      "price": 4.25
+    },
+    {
+      "name": "PA175",
+      "price": 32.5
+    },
+    {
+      "name": "PA176",
+      "price": 6
+    },
+    {
+      "name": "PA177",
+      "price": 24.75
+    },
+    {
+      "name": "PA178",
+      "price": 33
+    },
+    {
+      "name": "PA179",
+      "price": 5.25
+    },
+    {
+      "name": "PA180",
+      "price": 34
+    },
+    {
+      "name": "PA181",
+      "price": 27.25
+    },
+    {
+      "name": "PA182",
+      "price": 8.25
+    },
+    {
+      "name": "PA183",
+      "price": 15.25
+    },
+    {
+      "name": "PA184",
+      "price": 0
+    },
+    {
+      "name": "PA185",
+      "price": 39.25
+    },
+    {
+      "name": "PA186",
+      "price": 37.5
+    },
+    {
+      "name": "PA187",
+      "price": 8.5
+    },
+    {
+      "name": "PA188",
+      "price": 17
+    },
+    {
+      "name": "PA189",
+      "price": 23.25
+    },
+    {
+      "name": "PA190",
+      "price": 0
+    },
+    {
+      "name": "PA191",
+      "price": 11.5
+    },
+    {
+      "name": "PA192",
+      "price": 60.5
+    },
+    {
+      "name": "PA193",
+      "price": 0
+    },
+    {
+      "name": "PA194",
+      "price": 0
+    },
+    {
+      "name": "PA195",
+      "price": 18.25
+    },
+    {
+      "name": "PA196",
+      "price": 17.25
+    },
+    {
+      "name": "PA197",
+      "price": 0.75
+    },
+    {
+      "name": "PA198",
+      "price": 16.75
+    },
+    {
+      "name": "PA199",
+      "price": 17
+    },
+    {
+      "name": "PA200",
+      "price": 13.25
+    },
+    {
+      "name": "PA201",
+      "price": 23.75
+    },
+    {
+      "name": "PA202",
+      "price": 121.75
+    },
+    {
+      "name": "PA203",
+      "price": 257.25
+    },
+    {
+      "name": "PA204",
+      "price": 119.25
+    },
+    {
+      "name": "PA205",
+      "price": 24
+    },
+    {
+      "name": "PA206",
+      "price": 8
+    },
+    {
+      "name": "PA207",
+      "price": 134.75
+    },
+    {
+      "name": "PA208",
+      "price": 379.5
+    },
+    {
+      "name": "PA209",
+      "price": 148.5
+    },
+    {
+      "name": "PA210",
+      "price": 152.5
+    },
+    {
+      "name": "PA211",
+      "price": 66.5
+    },
+    {
+      "name": "PA212",
+      "price": 6.5
+    },
+    {
+      "name": "PA213",
+      "price": 7.25
+    },
+    {
+      "name": "PA214",
+      "price": 8
+    },
+    {
+      "name": "PA215",
+      "price": 21.75
+    },
+    {
+      "name": "PA216",
+      "price": 1
+    },
+    {
+      "name": "PA217",
+      "price": 0
+    },
+    {
+      "name": "PA218",
+      "price": 19.25
+    },
+    {
+      "name": "PA219",
+      "price": 93.75
+    },
+    {
+      "name": "PA220",
+      "price": 83
+    },
+    {
+      "name": "PA221",
+      "price": 75.75
+    },
+    {
+      "name": "PA222",
+      "price": 110
+    },
+    {
+      "name": "PA223",
+      "price": 75.5
+    },
+    {
+      "name": "PA224",
+      "price": 46.75
+    },
+    {
+      "name": "PA225",
+      "price": 64.25
+    },
+    {
+      "name": "PA226",
+      "price": 211.75
+    },
+    {
+      "name": "PA227",
+      "price": 7.75
+    },
+    {
+      "name": "PA228",
+      "price": 1.5
+    },
+    {
+      "name": "PA229",
+      "price": 26.75
+    },
+    {
+      "name": "PA230",
+      "price": 1
+    },
+    {
+      "name": "PA231",
+      "price": 115.5
+    },
+    {
+      "name": "PA232",
+      "price": 53
+    },
+    {
+      "name": "PA233",
+      "price": 2.75
+    },
+    {
+      "name": "PA234",
+      "price": 3
+    },
+    {
+      "name": "PA235",
+      "price": 4.5
+    },
+    {
+      "name": "PA236",
+      "price": 18.25
+    },
+    {
+      "name": "PA237",
+      "price": 13.5
+    },
+    {
+      "name": "PA238",
+      "price": 0.25
+    },
+    {
+      "name": "PA239",
+      "price": 137.5
+    },
+    {
+      "name": "PA240",
+      "price": 42.5
+    },
+    {
+      "name": "PA241",
+      "price": 1.75
+    },
+    {
+      "name": "PA242",
+      "price": 0
+    },
+    {
+      "name": "PA243",
+      "price": 59.25
+    },
+    {
+      "name": "PA244",
+      "price": 0
+    },
+    {
+      "name": "PA245",
+      "price": 154.5
+    },
+    {
+      "name": "PA246",
+      "price": 4
+    },
+    {
+      "name": "PA247",
+      "price": 57.25
+    },
+    {
+      "name": "PA248",
+      "price": 21.5
+    },
+    {
+      "name": "PA249",
+      "price": 1
+    },
+    {
+      "name": "PA250",
+      "price": 0.25
+    },
+    {
+      "name": "PA251",
+      "price": 2.5
+    },
+    {
+      "name": "PA252",
+      "price": 0.25
+    },
+    {
+      "name": "PA253",
+      "price": 0
+    },
+    {
+      "name": "PA254",
+      "price": 0
+    },
+    {
+      "name": "PA255",
+      "price": 0
+    },
+    {
+      "name": "PA256",
+      "price": 22.25
+    },
+    {
+      "name": "PA257",
+      "price": 23.75
+    },
+    {
+      "name": "PA258",
+      "price": 26.75
+    },
+    {
+      "name": "PA259",
+      "price": 0
+    }
+  ],
+  "parking": [
+    {
+      "name": "PS14",
+      "price": 9
+    },
+    {
+      "name": "PS17",
+      "price": 36.5
+    },
+    {
+      "name": "PS20",
+      "price": 27
+    },
+    {
+      "name": "PS41",
+      "price": 0.5
+    },
+    {
+      "name": "PS55",
+      "price": 275
+    },
+    {
+      "name": "PS59*",
+      "price": 85
+    },
+    {
+      "name": "PS85",
+      "price": 3.5
+    },
+    {
+      "name": "PS99",
+      "price": 0
+    },
+    {
+      "name": "PS112",
+      "price": 118.5
+    },
+    {
+      "name": "PS118",
+      "price": 0
+    },
+    {
+      "name": "PS120",
+      "price": 309
+    },
+    {
+      "name": "PS120*",
+      "price": 8
+    },
+    {
+      "name": "PS140",
+      "price": 114.5
+    },
+    {
+      "name": "PS270",
+      "price": 0.5
+    },
+    {
+      "name": "PS272",
+      "price": 5
+    },
+    {
+      "name": "PS275",
+      "price": 0.5
+    },
+    {
+      "name": "PS277",
+      "price": 0
+    },
+    {
+      "name": "PS305",
+      "price": 0
+    },
+    {
+      "name": "PS309",
+      "price": 0
+    },
+    {
+      "name": "PS312",
+      "price": 44.5
+    },
+    {
+      "name": "PS324",
+      "price": 47.5
+    },
+    {
+      "name": "PS330",
+      "price": 53.5
+    },
+    {
+      "name": "PS331",
+      "price": 0
+    },
+    {
+      "name": "PS344",
+      "price": 77
+    },
+    {
+      "name": "PS359",
+      "price": 0
+    },
+    {
+      "name": "PS364",
+      "price": 13.5
+    },
+    {
+      "name": "PS370",
+      "price": 0
+    }
+  ],
+  "swarehouses": [
+    {
+      "name": "SWH1",
+      "price": 124
+    },
+    {
+      "name": "SWH2",
+      "price": 77.5
+    },
+    {
+      "name": "SWH3",
+      "price": 35
+    },
+    {
+      "name": "SWH4",
+      "price": 38
+    },
+    {
+      "name": "SWH5",
+      "price": 62.5
+    },
+    {
+      "name": "SWH6",
+      "price": 29
+    },
+    {
+      "name": "SWH7",
+      "price": 94.5
+    },
+    {
+      "name": "SWH8",
+      "price": 42.5
+    },
+    {
+      "name": "SWH9",
+      "price": 288
+    },
+    {
+      "name": "SWH10",
+      "price": 18.5
+    },
+    {
+      "name": "SWH11",
+      "price": 144
+    },
+    {
+      "name": "SWH12",
+      "price": 230.5
+    },
+    {
+      "name": "SWH13",
+      "price": 138.5
+    },
+    {
+      "name": "SWH14",
+      "price": 24
+    },
+    {
+      "name": "SWH15",
+      "price": 373
+    },
+    {
+      "name": "SWH16",
+      "price": 270.5
+    },
+    {
+      "name": "SWH17",
+      "price": 0.5
+    },
+    {
+      "name": "SWH18",
+      "price": 155.5
+    },
+    {
+      "name": "SWH19",
+      "price": 126.5
+    },
+    {
+      "name": "SWH20",
+      "price": 51
+    }
+  ]
+}

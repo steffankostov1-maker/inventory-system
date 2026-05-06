@@ -1,0 +1,52 @@
+[
+  {
+    "id": "PS1",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 3,
+      "Y": 29
+    },
+    "busy": false,
+    "systemName": "P27"
+  },
+  {
+    "id": "PS2",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 3,
+      "Y": 28
+    },
+    "busy": false,
+    "systemName": "P26"
+  },
+  {
+    "id": "PS3",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 3,
+      "Y": 27
+    },
+    "busy": false,
+    "systemName": "P25"
+  },
+  {
+    "id": "PS4",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 3,
+      "Y": 25
+    },
+    "busy": false,
+    "systemName": "P24"
+  },
+  {
+    "id": "PS5",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 3,
+      "Y": 24
+    },
+    "busy": false,
+    "systemName": "P23"
+  }
+]

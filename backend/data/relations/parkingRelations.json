@@ -1,11 +1,11 @@
 [
   {
-    "id": "RE06",
+    "id": "RE02",
     "tenantId": "CO01",
-    "isIndefinite": false,
-    "startDate": "2026-04-24",
-    "endDate": "2026-04-25",
-    "createDate": "2026-04-18",
+    "isIndefinite": true,
+    "startDate": "2026-04-25",
+    "endDate": "",
+    "createDate": "2026-04-23",
     "lastIndexationUpdateDate": null,
     "contractCancellation": {
       "active": false,
@@ -14,13 +14,13 @@
       "description": ""
     },
     "mainContractType": "Паркинг",
-    "parkingSpotId": "PS03",
-    "contractType": "Дневен",
+    "parkingSpotId": "PS1",
+    "contractType": "Паркинг",
     "tariffWithVAT": 1200,
     "tariffWithoutVAT": 1000,
-    "tariffChangeDate": "2026-04-18",
-    "hygieneFeeVAT": 1000,
-    "hygieneFeeNoVAT": 120,
+    "tariffChangeDate": "2026-04-23",
+    "hygieneFeeVAT": 0,
+    "hygieneFeeNoVAT": 0,
     "paymentCycleDays": 1,
     "indexation": null,
     "tags": []

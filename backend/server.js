@@ -8,6 +8,9 @@ const parkingRoutes = require('./routes/parking');
 const relationsRouter = require('./routes/relations');
 const propertiesRoutes = require('./routes/properties');
 const indexationsRouter = require('./routes/indexations');
+const taxesRouter = require('./routes/taxes');
+const paymentsRouter = require('./routes/payments');
+const electricityRouter = require('./routes/electricity');
 const adminRouter = require('./routes/admin');
 const logger = require('./utils/logger');
 const { syncCompanies } = require('./repositories/companyRepo');
@@ -23,6 +26,7 @@ const relationFiles = [
   path.join(__dirname, 'data/relations/s-warehouses-relations.json'),
   path.join(__dirname, 'data/relations/warehouse-relations.json'),
 ];
+const taxesFile = path.join(__dirname, 'data/taxes/taxes.json');
 
 app.use(
   cors({
@@ -36,6 +40,9 @@ app.use('/api/parking', parkingRoutes);
 app.use('/api/relations', relationsRouter);
 app.use('/api/properties', propertiesRoutes);
 app.use('/api/indexations', indexationsRouter);
+app.use('/api/taxes', taxesRouter);
+app.use('/api/payments', paymentsRouter);
+app.use('/api/electricity', electricityRouter);
 app.use('/api/admin', adminRouter);
 
 async function ensureRelationFiles() {
@@ -50,8 +57,19 @@ async function ensureRelationFiles() {
   }
 }
 
+async function ensureTaxesFile() {
+  try {
+    await fs.promises.access(taxesFile);
+  } catch {
+    await fs.promises.mkdir(path.dirname(taxesFile), { recursive: true });
+    await fs.promises.writeFile(taxesFile, '[]', 'utf8');
+    logger.info('[INIT]', `Created missing taxes file: ${taxesFile}`);
+  }
+}
+
 async function startServer() {
   await ensureRelationFiles();
+  await ensureTaxesFile();
   await syncCompanies();
   // await syncRelations(); // disable to stop infinite loop
   await syncProperties();

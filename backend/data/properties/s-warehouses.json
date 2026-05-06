@@ -1,0 +1,12 @@
+[
+  {
+    "id": "SWH1",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 82,
+      "Y": 21
+    },
+    "busy": false,
+    "systemName": "1001"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "PA1",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 8,
+      "Y": 30
+    },
+    "busy": false,
+    "systemName": "84"
+  },
+  {
+    "id": "PA2",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 9,
+      "Y": 30
+    },
+    "busy": false,
+    "systemName": "83"
+  },
+  {
+    "id": "PA3",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 10,
+      "Y": 30
+    },
+    "busy": false,
+    "systemName": "82"
+  },
+  {
+    "id": "PA4",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 11,
+      "Y": 30
+    },
+    "busy": false,
+    "systemName": "81"
+  },
+  {
+    "id": "PA5",
+    "startDate": "2026-04-23",
+    "coordinates": {
+      "X": 12,
+      "Y": 30
+    },
+    "busy": false,
+    "systemName": "80"
+  }
+]

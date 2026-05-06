@@ -20,7 +20,7 @@ router.get('/', async (req, res) => {
 
 router.post('/', async (req, res) => {
   try {
-    const { value } = req.body || {};
+    const { value, date } = req.body || {};
 
     if (!Number.isFinite(Number(value))) {
       return res.status(400).json({
@@ -28,7 +28,7 @@ router.post('/', async (req, res) => {
       });
     }
 
-    const createdIndexation = await createIndexation(value);
+    const createdIndexation = await createIndexation(value, date || null);
     return res.status(201).json(createdIndexation);
   } catch (error) {
     return res.status(500).json({

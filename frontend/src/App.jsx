@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import RelationTypeDropdown, {
+import {
   RELATION_TYPE_PARKING,
   RELATION_TYPE_PAVILION,
   RELATION_TYPE_SMALL_WAREHOUSE,
@@ -14,6 +14,9 @@ import ContractCancellationModal from './components/relations/ContractCancellati
 import Dashboard from './pages/Dashboard.jsx'
 import IndexationsPage from './pages/IndexationsPage.jsx'
 import ClientsPage from './pages/ClientsPage.jsx'
+import PaymentsPage from './pages/PaymentsPage.jsx'
+import ElectricityPage from './pages/ElectricityPage.jsx'
+import NewMap from './pages/NewMap.jsx'
 import {
   appTableHeadCellStyle,
   appTableStyle,
@@ -23,6 +26,45 @@ import {
 const relationsApiUrl = 'http://localhost:3001/api/relations'
 const companiesApiUrl = 'http://localhost:3001/api/companies'
 const indexationsApiUrl = 'http://localhost:3001/api/indexations'
+
+const relationTypeCards = [
+  {
+    value: RELATION_TYPE_PARKING,
+    label: RELATION_TYPE_PARKING,
+    icon: 'P',
+    color: '#eff6ff',
+    border: '#bfdbfe',
+    hover: '#dbeafe',
+    text: '#1d4ed8',
+  },
+  {
+    value: RELATION_TYPE_PAVILION,
+    label: RELATION_TYPE_PAVILION,
+    icon: 'PA',
+    color: '#f0fdf4',
+    border: '#bbf7d0',
+    hover: '#dcfce7',
+    text: '#15803d',
+  },
+  {
+    value: RELATION_TYPE_SMALL_WAREHOUSE,
+    label: RELATION_TYPE_SMALL_WAREHOUSE,
+    icon: 'SWH',
+    color: '#fff7ed',
+    border: '#fed7aa',
+    hover: '#ffedd5',
+    text: '#c2410c',
+  },
+  {
+    value: RELATION_TYPE_WAREHOUSE,
+    label: RELATION_TYPE_WAREHOUSE,
+    icon: 'WH',
+    color: '#faf5ff',
+    border: '#e9d5ff',
+    hover: '#f3e8ff',
+    text: '#7e22ce',
+  },
+]
 
 function App() {
   const location = useLocation()
@@ -37,6 +79,9 @@ function App() {
   const [selectedRelationForNotice, setSelectedRelationForNotice] = useState(null)
   const [isNoticeSubmitting, setIsNoticeSubmitting] = useState(false)
   const [hoveredNoticeRelationId, setHoveredNoticeRelationId] = useState(null)
+  const [deleteConfirmId, setDeleteConfirmId] = useState(null)
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
   const activePath = location.pathname
 
   useEffect(() => {
@@ -99,13 +144,41 @@ function App() {
           .catch(() => []),
       ])
       const nextCompanyMap = {}
+      const today = new Date().toISOString().split('T')[0]
       const latestIndexation = Array.isArray(indexationsData)
         ? indexationsData
-            .filter((indexation) => indexation?.value !== null && indexation?.value !== undefined)
+            .filter((indexation) => {
+              const dateValue =
+                indexation.validFrom ??
+                indexation.date ??
+                indexation.scheduledDate ??
+                indexation.createdAt ??
+                indexation.createDate ??
+                ''
+
+              return (
+                indexation?.value !== null &&
+                indexation?.value !== undefined &&
+                dateValue <= today
+              )
+            })
             .sort(
               (left, right) =>
-                new Date(left.date ?? left.createdAt ?? left.createDate ?? 0) -
-                new Date(right.date ?? right.createdAt ?? right.createDate ?? 0),
+                (
+                  left.validFrom ??
+                  left.date ??
+                  left.scheduledDate ??
+                  left.createdAt ??
+                  left.createDate ??
+                  ''
+                ).localeCompare(
+                  right.validFrom ??
+                    right.date ??
+                    right.scheduledDate ??
+                    right.createdAt ??
+                    right.createDate ??
+                    '',
+                ),
             )
             .at(-1) ?? null
         : null
@@ -163,6 +236,18 @@ function App() {
     setSelectedRelationType(null)
   }
 
+  function openPaymentsPage() {
+    navigate('/payments')
+  }
+
+  function openElectricityPage() {
+    navigate('/electricity')
+  }
+
+  function openNewMapPage() {
+    navigate('/new-map')
+  }
+
   function openDashboardPage() {
     navigate('/')
     setShowDropdown(false)
@@ -191,6 +276,24 @@ function App() {
       .join(' ')
   }
 
+  function formatIndexationDate(isoString) {
+    if (!isoString) {
+      return '\u2014'
+    }
+
+    const date = new Date(isoString)
+
+    if (Number.isNaN(date.getTime())) {
+      return '\u2014'
+    }
+
+    return date.toLocaleDateString('bg-BG', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    })
+  }
+
   function getRelationPropertyId(relation) {
     return (
       relation.parkingSpotId ||
@@ -212,21 +315,6 @@ function App() {
 
   function getBasePriceVAT(relation) {
     return relation.tariffVAT ?? relation.tariffWithVAT ?? null
-  }
-
-  function getRelationFinalPrice(relation) {
-    const basePriceVAT = getBasePriceVAT(relation)
-    const indexationPercent = mostRecentIndexation?.value ?? null
-
-    if (basePriceVAT === null) {
-      return null
-    }
-
-    if (indexationPercent === null) {
-      return basePriceVAT
-    }
-
-    return Math.round(basePriceVAT * (1 + indexationPercent / 100) * 100) / 100
   }
 
   function openContractCancellationModal(relation) {
@@ -302,6 +390,30 @@ function App() {
     }
   }
 
+  async function handleDeleteRelation(id) {
+    setIsDeleting(true)
+    setDeleteError('')
+
+    try {
+      const response = await fetch(`${relationsApiUrl}/${id}`, {
+        method: 'DELETE',
+      })
+
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}))
+        throw new Error(body.message || `HTTP ${response.status}`)
+      }
+
+      setRelations((current) => current.filter((relation) => relation.id !== id))
+      setDeleteConfirmId(null)
+    } catch (error) {
+      console.error('Delete failed:', error)
+      setDeleteError(error.message)
+    } finally {
+      setIsDeleting(false)
+    }
+  }
+
   return (
     <div style={styles.page}>
       <div style={styles.container}>
@@ -334,7 +446,7 @@ function App() {
             onClick={openIndexationsPage}
             type="button"
           >
-            {'\u0418\u043d\u0434\u0435\u043a\u0441\u0430\u0446\u0438\u0438'}
+            {'\u0418\u043d\u0434\u0435\u043a\u0441\u0438\u0020\u0438\u0020\u0442\u0430\u043a\u0441\u0438'}
           </button>
           <button
             style={{
@@ -345,6 +457,36 @@ function App() {
             type="button"
           >
             {'\u041a\u043b\u0438\u0435\u043d\u0442\u0438'}
+          </button>
+          <button
+            style={{
+              ...styles.navButton,
+              ...(activePath === '/payments' ? styles.navButtonActive : null),
+            }}
+            onClick={openPaymentsPage}
+            type="button"
+          >
+            {'\u041f\u043b\u0430\u0449\u0430\u043d\u0438\u044f'}
+          </button>
+          <button
+            style={{
+              ...styles.navButton,
+              ...(activePath === '/electricity' ? styles.navButtonActive : null),
+            }}
+            onClick={openElectricityPage}
+            type="button"
+          >
+            {'\u0422\u0430\u043a\u0441\u0430-\u0422\u043e\u043a'}
+          </button>
+          <button
+            style={{
+              ...styles.navButton,
+              ...(activePath === '/new-map' ? styles.navButtonActive : null),
+            }}
+            onClick={openNewMapPage}
+            type="button"
+          >
+            {'\u041d\u043e\u0432\u0430\u0020\u041a\u0430\u0440\u0442\u0430'}
           </button>
         </div>
 
@@ -364,16 +506,21 @@ function App() {
                   </button>
                 </div>
 
-                <div style={styles.indexationInfo}>
-                  {mostRecentIndexation
-                    ? `\u0410\u043a\u0442\u0438\u0432\u043d\u0430 \u0438\u043d\u0434\u0435\u043a\u0441\u0430\u0446\u0438\u044f: ${mostRecentIndexation.value}% (\u043e\u0442 ${
+                {mostRecentIndexation ? (
+                  <div style={{ ...styles.indexationInfo, color: '#0f172a' }}>
+                    {`\u0410\u043a\u0442\u0438\u0432\u043d\u0430 \u0438\u043d\u0434\u0435\u043a\u0441\u0430\u0446\u0438\u044f: ${mostRecentIndexation.value}% (\u043e\u0442 ${formatIndexationDate(
+                      mostRecentIndexation.validFrom ??
                         mostRecentIndexation.date ??
+                        mostRecentIndexation.scheduledDate ??
                         mostRecentIndexation.createdAt ??
-                        mostRecentIndexation.createDate ??
-                        '\u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u0430 \u0434\u0430\u0442\u0430'
-                      })`
-                    : '\u041d\u044f\u043c\u0430 \u0430\u043a\u0442\u0438\u0432\u043d\u0430 \u0438\u043d\u0434\u0435\u043a\u0441\u0430\u0446\u0438\u044f'}
-                </div>
+                        mostRecentIndexation.createDate,
+                    )})`}
+                  </div>
+                ) : (
+                  <div style={{ ...styles.indexationInfo, color: '#94a3b8' }}>
+                    {'\u041d\u044f\u043c\u0430 \u0430\u043a\u0442\u0438\u0432\u043d\u0430 \u0438\u043d\u0434\u0435\u043a\u0441\u0430\u0446\u0438\u044f'}
+                  </div>
+                )}
 
                 {relationsErrorMessage ? (
                   <div style={styles.error}>{relationsErrorMessage}</div>
@@ -402,12 +549,10 @@ function App() {
                         <th style={styles.tableHeadCell}>
                           {'\u041a\u0440\u0430\u0435\u043d \u0441\u0440\u043e\u043a'}
                         </th>
-                        <th style={styles.tableHeadCell}>
-                          {
-                            '\u0426\u0435\u043d\u0430 \u0441 \u0414\u0414\u0421 \u0441\u043b\u0435\u0434 \u0438\u043d\u0434\u0435\u043a\u0441\u0430\u0446\u0438\u044f'
-                          }
-                        </th>
                         <th style={styles.tableHeadCell}>{'\u041f\u0440\u0435\u0434\u0438\u0437\u0432\u0435\u0441\u0442\u0438\u0435'}</th>
+                        <th style={{ ...styles.tableHeadCell, whiteSpace: 'nowrap' }}>
+                          {'\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u044f'}
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -436,9 +581,6 @@ function App() {
                               {relation.endDate
                                 ? relation.endDate
                                 : '\u0411\u0435\u0437\u0441\u0440\u043e\u0447\u0435\u043d'}
-                            </td>
-                            <td style={styles.tableCell}>
-                              {getRelationFinalPrice(relation) ?? '\u2014'}
                             </td>
                             <td style={styles.tableCell}>
                               {relation.contractCancellation?.active ? (
@@ -472,6 +614,36 @@ function App() {
                                   {'Активирай предизвестие'}
                                 </button>
                               )}
+                            </td>
+                            <td style={{ ...styles.tableCell, whiteSpace: 'nowrap' }}>
+                              <button
+                                type="button"
+                                onClick={() => setDeleteConfirmId(relation.id)}
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '6px',
+                                  padding: '5px 10px',
+                                  borderRadius: '6px',
+                                  border: '1px solid #fecaca',
+                                  background: '#fff1f2',
+                                  color: '#dc2626',
+                                  fontSize: '12px',
+                                  fontWeight: 600,
+                                  cursor: 'pointer',
+                                  whiteSpace: 'nowrap',
+                                }}
+                                onMouseEnter={(event) => {
+                                  event.currentTarget.style.background = '#fee2e2'
+                                  event.currentTarget.style.borderColor = '#f87171'
+                                }}
+                                onMouseLeave={(event) => {
+                                  event.currentTarget.style.background = '#fff1f2'
+                                  event.currentTarget.style.borderColor = '#fecaca'
+                                }}
+                              >
+                                {'\u0418\u0437\u0442\u0440\u0438\u0439'}
+                              </button>
                             </td>
                           </tr>
                         ))
@@ -546,15 +718,90 @@ function App() {
           />
           <Route path="/indexations" element={<IndexationsPage />} />
           <Route path="/clients" element={<ClientsPage />} />
+          <Route path="/payments" element={<PaymentsPage />} />
+          <Route path="/electricity" element={<ElectricityPage />} />
+          <Route path="/new-map" element={<NewMap />} />
         </Routes>
       </div>
 
       {showDropdown && activePath === '/contracts' ? (
-        <RelationTypeDropdown
-          selectedRelationType={selectedRelationType}
-          onClose={handleCloseDropdown}
-          onSelect={handleSelectRelationType}
-        />
+        <div
+          style={styles.relationTypeOverlay}
+          onClick={handleCloseDropdown}
+          role="presentation"
+        >
+          <div
+            style={styles.relationTypePopup}
+            onClick={(event) => event.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="relation-type-title"
+          >
+            <div>
+              <h2 id="relation-type-title" style={styles.relationTypeTitle}>
+                {'\u041d\u043e\u0432 \u0434\u043e\u0433\u043e\u0432\u043e\u0440'}
+              </h2>
+              <p style={styles.relationTypeSubtitle}>
+                {'\u0418\u0437\u0431\u0435\u0440\u0435\u0442\u0435 \u0442\u0438\u043f \u043d\u0430 \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430'}
+              </p>
+            </div>
+
+            <div style={styles.relationTypeGrid}>
+              {relationTypeCards.map((type) => {
+                const isSelected = selectedRelationType === type.value
+
+                return (
+                  <button
+                    key={type.value}
+                    type="button"
+                    onClick={() => handleSelectRelationType(type.value)}
+                    style={{
+                      ...styles.relationTypeCard,
+                      background: type.color,
+                      borderColor: isSelected ? type.text : type.border,
+                      boxShadow: isSelected ? '0 8px 24px rgba(0,0,0,0.1)' : 'none',
+                    }}
+                    onMouseEnter={(event) => {
+                      event.currentTarget.style.background = type.hover
+                      event.currentTarget.style.borderColor = type.text
+                      event.currentTarget.style.transform = 'translateY(-2px)'
+                      event.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.1)'
+                    }}
+                    onMouseLeave={(event) => {
+                      event.currentTarget.style.background = type.color
+                      event.currentTarget.style.borderColor = isSelected ? type.text : type.border
+                      event.currentTarget.style.transform = 'translateY(0)'
+                      event.currentTarget.style.boxShadow = isSelected
+                        ? '0 8px 24px rgba(0,0,0,0.1)'
+                        : 'none'
+                    }}
+                  >
+                    <span
+                      style={{
+                        ...styles.relationTypeIcon,
+                        background: '#ffffff',
+                        color: type.text,
+                      }}
+                    >
+                      {type.icon}
+                    </span>
+                    <span style={{ ...styles.relationTypeLabel, color: type.text }}>
+                      {type.label}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleCloseDropdown}
+              style={styles.relationTypeCancelButton}
+            >
+              {'\u041e\u0442\u043a\u0430\u0436\u0438'}
+            </button>
+          </div>
+        </div>
       ) : null}
 
       {selectedRelationForNotice ? (
@@ -564,6 +811,101 @@ function App() {
           onSubmit={handleContractCancellationSubmit}
         />
       ) : null}
+
+      {deleteConfirmId && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 500,
+            background: 'rgba(0,0,0,0.45)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+          onClick={() => {
+            if (!isDeleting) {
+              setDeleteConfirmId(null)
+              setDeleteError('')
+            }
+          }}
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: '16px',
+              padding: '32px',
+              maxWidth: '420px',
+              width: '90vw',
+              boxShadow: '0 24px 80px rgba(15,23,42,0.2)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '20px',
+            }}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#0f172a' }}>
+              {'\u0418\u0437\u0442\u0440\u0438\u0432\u0430\u043d\u0435 \u043d\u0430 \u0434\u043e\u0433\u043e\u0432\u043e\u0440'}
+            </div>
+            <div style={{ fontSize: '15px', color: '#475569', lineHeight: '1.5' }}>
+              {'\u0421\u0438\u0433\u0443\u0440\u0435\u043d \u043b\u0438 \u0441\u0442\u0435, \u0447\u0435 \u0438\u0441\u043a\u0430\u0442\u0435 \u0434\u0430 \u0438\u0437\u0442\u0440\u0438\u0435\u0442\u0435 \u0442\u043e\u0437\u0438 \u0434\u043e\u0433\u043e\u0432\u043e\u0440?'}
+              <br />
+              <span style={{ fontWeight: 700, color: '#dc2626' }}>
+                {'\u0422\u0430\u0437\u0438 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u0435 \u043d\u0435\u043e\u0431\u0440\u0430\u0442\u0438\u043c\u0430.'}
+              </span>
+              <br />
+              {'\u0421\u0432\u044a\u0440\u0437\u0430\u043d\u043e\u0442\u043e \u043f\u043b\u0430\u0449\u0430\u043d\u0435 \u0441\u044a\u0449\u043e \u0449\u0435 \u0431\u044a\u0434\u0435 \u0438\u0437\u0442\u0440\u0438\u0442\u043e.'}
+            </div>
+            {deleteError && (
+              <div style={{ color: '#dc2626', fontSize: '13px', fontWeight: 600 }}>
+                {'\u0413\u0440\u0435\u0448\u043a\u0430'}: {deleteError}
+              </div>
+            )}
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                onClick={() => {
+                  setDeleteConfirmId(null)
+                  setDeleteError('')
+                }}
+                disabled={isDeleting}
+                style={{
+                  padding: '10px 20px',
+                  borderRadius: '8px',
+                  border: '1px solid #d1d5db',
+                  background: '#ffffff',
+                  color: '#374151',
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                {'\u041e\u0442\u043a\u0430\u0437'}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDeleteRelation(deleteConfirmId)}
+                disabled={isDeleting}
+                style={{
+                  padding: '10px 20px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: isDeleting ? '#d1d5db' : '#dc2626',
+                  color: '#ffffff',
+                  fontSize: '14px',
+                  fontWeight: 700,
+                  cursor: isDeleting ? 'not-allowed' : 'pointer',
+                }}
+              >
+                {isDeleting
+                  ? '\u0418\u0437\u0442\u0440\u0438\u0432\u0430\u043d\u0435...'
+                  : '\u0414\u0430, \u0438\u0437\u0442\u0440\u0438\u0439'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -720,10 +1062,10 @@ const styles = {
     lineHeight: 1,
   },
   indexationInfo: {
-    fontSize: '13px',
-    color: '#6b7280',
+    fontSize: '16px',
+    fontWeight: 700,
     marginTop: '-8px',
-    marginBottom: '8px',
+    marginBottom: '12px',
   },
   placeholderCell: {
     padding: '24px 18px',
@@ -742,6 +1084,87 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     padding: '24px',
+  },
+  relationTypeOverlay: {
+    position: 'fixed',
+    inset: 0,
+    zIndex: 1000,
+    background: 'rgba(0,0,0,0.45)',
+    backdropFilter: 'blur(4px)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '24px',
+  },
+  relationTypePopup: {
+    background: '#ffffff',
+    borderRadius: '20px',
+    padding: '32px',
+    width: '100%',
+    maxWidth: '520px',
+    boxShadow: '0 24px 80px rgba(15,23,42,0.2)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '24px',
+  },
+  relationTypeTitle: {
+    margin: 0,
+    fontSize: '22px',
+    fontWeight: 800,
+    color: '#0f172a',
+  },
+  relationTypeSubtitle: {
+    margin: '6px 0 0',
+    fontSize: '14px',
+    color: '#94a3b8',
+  },
+  relationTypeGrid: {
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+    gap: '14px',
+  },
+  relationTypeCard: {
+    minHeight: '148px',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '12px',
+    padding: '28px 16px',
+    borderRadius: '14px',
+    borderWidth: '2px',
+    borderStyle: 'solid',
+    cursor: 'pointer',
+    transition:
+      'background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease',
+    outline: 'none',
+  },
+  relationTypeIcon: {
+    width: '52px',
+    height: '52px',
+    borderRadius: '999px',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontSize: '16px',
+    lineHeight: 1,
+    fontWeight: 800,
+    boxShadow: '0 6px 16px rgba(15,23,42,0.08)',
+  },
+  relationTypeLabel: {
+    fontSize: '16px',
+    fontWeight: 700,
+    letterSpacing: '0.01em',
+  },
+  relationTypeCancelButton: {
+    alignSelf: 'center',
+    padding: '8px 20px',
+    borderRadius: '8px',
+    border: '1px solid #e2e8f0',
+    background: 'transparent',
+    color: '#94a3b8',
+    fontSize: '14px',
+    cursor: 'pointer',
   },
 }
 

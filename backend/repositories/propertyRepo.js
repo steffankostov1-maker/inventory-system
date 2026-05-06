@@ -4,22 +4,22 @@ const { readJson, writeJson } = require('../services/fileDb');
 
 const propertyConfigs = {
   warehouses: {
-    filePath: path.join(__dirname, '..', 'data', 'warehouses.json'),
+    filePath: path.join(__dirname, '..', 'data', 'properties', 'warehouses.json'),
     prefix: 'WH',
     schema: normalizeProperty,
   },
   's-warehouses': {
-    filePath: path.join(__dirname, '..', 'data', 's-warehouses.json'),
+    filePath: path.join(__dirname, '..', 'data', 'properties', 's-warehouses.json'),
     prefix: 'SWH',
     schema: normalizeProperty,
   },
   pavilions: {
-    filePath: path.join(__dirname, '..', 'data', 'pavilions.json'),
+    filePath: path.join(__dirname, '..', 'data', 'properties', 'pavilions.json'),
     prefix: 'PA',
     schema: normalizeProperty,
   },
   parking: {
-    filePath: path.join(__dirname, '..', 'data', 'parking.json'),
+    filePath: path.join(__dirname, '..', 'data', 'properties', 'parking.json'),
     prefix: 'PS',
     schema: normalizeProperty,
   },
@@ -42,6 +42,32 @@ async function getPropertiesByType(type) {
   return normalizedProperties;
 }
 
+async function createProperty(type, payload) {
+  const config = propertyConfigs[type];
+
+  if (!config) {
+    throw new Error('Unknown property type');
+  }
+
+  const existing = await readJson(config.filePath);
+  const nextNum = existing.length + 1;
+  const newItem = {
+    id: `${config.prefix}${nextNum}`,
+    startDate: payload.startDate || new Date().toISOString().split('T')[0],
+    coordinates: {
+      X: Number(payload.coordinates?.X) || 0,
+      Y: Number(payload.coordinates?.Y) || 0,
+    },
+    busy: false,
+    systemName: String(payload.systemName || '').trim(),
+  };
+
+  existing.push(newItem);
+  await writeJson(config.filePath, existing);
+
+  return newItem;
+}
+
 async function syncProperties() {
   const propertyTypes = Object.keys(propertyConfigs);
 
@@ -56,16 +82,19 @@ function normalizeProperties(items, prefix, schemaNormalizer) {
     .sort(compareByPrefix(prefix))
     .map((item, index) => ({
       ...item,
-      id: `${prefix}${String(index + 1).padStart(2, '0')}`,
+      id: `${prefix}${index + 1}`,
     }));
 }
 
 function normalizeProperty(property) {
+  const normalizedSystemName = String(property.systemName || '').trim();
+
   return {
     id: String(property.id || '').trim(),
     startDate: property.startDate ?? null,
     coordinates: normalizeCoordinates(property.coordinates),
     busy: Boolean(property.busy),
+    ...(normalizedSystemName ? { systemName: normalizedSystemName } : {}),
   };
 }
 
@@ -105,6 +134,7 @@ function numericIdValue(id, prefix) {
 }
 
 module.exports = {
+  createProperty,
   getPropertiesByType,
   syncProperties,
 };

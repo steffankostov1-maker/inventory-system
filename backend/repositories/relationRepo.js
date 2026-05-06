@@ -110,6 +110,28 @@ async function updateRelationContractCancellation(relationId, contractCancellati
   throw new Error('Relation not found.');
 }
 
+async function deleteRelation(id) {
+  const allBuckets = [
+    { filePath: relationTypeConfigs.parking.filePath, key: 'parking' },
+    { filePath: relationTypeConfigs.pavilion.filePath, key: 'pavilion' },
+    { filePath: relationTypeConfigs.warehouse.filePath, key: 'warehouse' },
+    { filePath: relationTypeConfigs['s-warehouse'].filePath, key: 'swarehouse' },
+  ];
+
+  for (const bucket of allBuckets) {
+    const data = await readJson(bucket.filePath);
+    const idx = data.findIndex((relation) => relation.id === id);
+
+    if (idx !== -1) {
+      data.splice(idx, 1);
+      await writeJson(bucket.filePath, data);
+      return true;
+    }
+  }
+
+  throw new Error(`Relation ${id} not found in any bucket.`);
+}
+
 async function createRelationByType(payload, relationTypeInput) {
   const relationBuckets = await readRelationBuckets();
   const allRelations = flattenBuckets(relationBuckets);
@@ -297,8 +319,6 @@ function buildRelationByType(typeKey, payload, id) {
       endDate: payload.isIndefinite ? '' : payload.endDate || '',
       tariffWithVAT: payload.tariffWithVAT,
       tariffChangeDate: payload.tariffChangeDate || now.date,
-      hygieneFeeVAT: payload.hygieneFeeVAT,
-      hygieneFeeNoVAT: payload.hygieneFeeNoVAT,
       paymentCycleDays: payload.paymentCycleDays,
       indexation: normalizeIndexation(payload.indexation),
       tags: normalizeTagsArray(payload.tags),
@@ -405,9 +425,6 @@ function normalizeGenericRelation(relation) {
 
 function normalizeParkingRelation(relation) {
   const tariffWithVAT = parseNullableNumber(relation.tariffWithVAT) ?? 0;
-  const hygieneFeeVAT = parseNullableNumber(relation.hygieneFeeVAT) ?? 0;
-  const hygieneFeeNoVAT =
-    parseNullableNumber(relation.hygieneFeeNoVAT) ?? Number((hygieneFeeVAT / 1.2).toFixed(2));
   const createDate = normalizeCommonRelationFields(relation, { emptyEndDate: '' }).createDate;
   const tariffChangeDate =
     normalizeIsoDate(relation.tariffChangeDate) || (tariffWithVAT !== null ? createDate : null);
@@ -422,8 +439,6 @@ function normalizeParkingRelation(relation) {
     tariffWithVAT,
     tariffWithoutVAT: Number((tariffWithVAT / 1.2).toFixed(2)),
     tariffChangeDate,
-    hygieneFeeVAT,
-    hygieneFeeNoVAT,
     paymentCycleDays: parseNullableNumber(relation.paymentCycleDays),
     indexation: normalizeIndexation(relation.indexation),
     tags: normalizeTagsArray(relation.tags),
@@ -868,4 +883,5 @@ module.exports = {
   getSWarehouseRelations,
   syncRelations,
   updateRelationContractCancellation,
+  deleteRelation,
 };

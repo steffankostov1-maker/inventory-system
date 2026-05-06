@@ -1,12 +1,12 @@
 const path = require('path');
 
-const { appendToJson, generateNextId, readJson } = require('../services/fileDb');
+const { readJson, writeJson } = require('../services/fileDb');
 
 const indexationsFilePath = path.join(
   __dirname,
   '..',
   'data',
-  'indexations',
+  'taxes',
   'indexations.json',
 );
 
@@ -14,23 +14,26 @@ async function getAllIndexations() {
   return readJson(indexationsFilePath);
 }
 
-async function createIndexation(value) {
+async function createIndexation(value, scheduledDate) {
   const numericValue = Number(value);
 
   if (!Number.isFinite(numericValue)) {
     throw new Error('Indexation value must be a valid number.');
   }
 
-  const indexations = await getAllIndexations();
+  const existing = await readJson(indexationsFilePath);
+  const nextNum = String(existing.length + 1).padStart(2, '0');
   const now = new Date().toISOString();
-  const indexation = {
-    id: generateNextId('IND', indexations),
-    date: now,
+
+  const newIndexation = {
+    id: `IND${nextNum}`,
+    date: scheduledDate || now,
     value: numericValue,
   };
 
-  await appendToJson(indexationsFilePath, indexation);
-  return indexation;
+  existing.push(newIndexation);
+  await writeJson(indexationsFilePath, existing);
+  return newIndexation;
 }
 
 module.exports = {

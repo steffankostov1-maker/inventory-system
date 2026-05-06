@@ -2,10 +2,10 @@ const path = require('path');
 const fs = require('fs');
 
 const files = [
-  '../data/parking.json',
-  '../data/pavilions.json',
-  '../data/s-warehouses.json',
-  '../data/warehouses.json',
+  '../data/properties/parking.json',
+  '../data/properties/pavilions.json',
+  '../data/properties/s-warehouses.json',
+  '../data/properties/warehouses.json',
 ];
 
 files.forEach((relPath) => {

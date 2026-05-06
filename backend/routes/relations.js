@@ -11,7 +11,9 @@ const {
   getPavilionRelations,
   getSWarehouseRelations,
   updateRelationContractCancellation,
+  deleteRelation,
 } = require('../repositories/relationRepo');
+const { deletePaymentByRelationId } = require('../repositories/paymentRepo');
 
 
 
@@ -157,6 +159,20 @@ router.put('/:id/contract-cancellation', async (req, res) => {
     res.json(updatedRelation);
   } catch (error) {
     const statusCode = error.message === 'Relation not found.' ? 404 : 500;
+    res.status(statusCode).json({ message: error.message });
+  }
+});
+
+router.delete('/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    await deleteRelation(id);
+    await deletePaymentByRelationId(id);
+
+    res.status(200).json({ message: 'Relation and payment deleted.' });
+  } catch (error) {
+    const statusCode = error.message.includes('not found') ? 404 : 500;
     res.status(statusCode).json({ message: error.message });
   }
 });

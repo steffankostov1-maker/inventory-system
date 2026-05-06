@@ -1,0 +1,146 @@
+[
+  {
+    "paymentId": "Pay01",
+    "relationId": "RE02",
+    "tenantId": "CO01",
+    "basePrice": 1200,
+    "waterHygineApplies": false,
+    "indexationApplies": false,
+    "additionalTaxes": [],
+    "electricityTax": null,
+    "paymentFreq": 1,
+    "totalTax": 1200,
+    "startDate": "2026-04-25",
+    "nextPaymentDate": "2026-05-06",
+    "lastPaymentDate": "2026-05-05"
+  },
+  {
+    "paymentId": "Pay02",
+    "relationId": "RE01",
+    "tenantId": "CO01",
+    "basePrice": 1200,
+    "waterHygineApplies": true,
+    "indexationApplies": true,
+    "additionalTaxes": [
+      {
+        "reason": "Такса с коментар",
+        "amount": 100,
+        "text": "Тестови Коментар"
+      }
+    ],
+    "electricityTax": null,
+    "paymentFreq": 10,
+    "totalTax": 1642.8,
+    "startDate": "2026-04-24",
+    "nextPaymentDate": "2026-05-15",
+    "lastPaymentDate": "2026-05-05"
+  },
+  {
+    "paymentId": "Pay03",
+    "relationId": "RE04",
+    "tenantId": "CO02",
+    "basePrice": 450,
+    "waterHygineApplies": true,
+    "indexationApplies": true,
+    "additionalTaxes": [
+      {
+        "reason": "Смет",
+        "amount": 35,
+        "text": ""
+      }
+    ],
+    "electricityTax": null,
+    "paymentFreq": 5,
+    "totalTax": 707.8,
+    "startDate": "2026-05-02",
+    "nextPaymentDate": "2026-05-10",
+    "lastPaymentDate": "2026-05-05"
+  },
+  {
+    "paymentId": "Pay05",
+    "relationId": "RE05",
+    "tenantId": "CO01",
+    "basePrice": 1200,
+    "waterHygineApplies": true,
+    "indexationApplies": true,
+    "additionalTaxes": [
+      {
+        "reason": "Обещетение",
+        "amount": 50,
+        "text": ""
+      }
+    ],
+    "electricityTax": null,
+    "paymentFreq": 10,
+    "totalTax": 1592.8,
+    "startDate": "2026-06-06",
+    "nextPaymentDate": "2026-05-15",
+    "lastPaymentDate": "2026-05-05"
+  },
+  {
+    "paymentId": "Pay06",
+    "relationId": "RE06",
+    "tenantId": "CO01",
+    "basePrice": 1200,
+    "waterHygineApplies": true,
+    "indexationApplies": true,
+    "additionalTaxes": [],
+    "electricityTax": null,
+    "paymentFreq": 7,
+    "totalTax": 1542.8,
+    "startDate": "2026-05-14",
+    "nextPaymentDate": "2026-05-12",
+    "lastPaymentDate": "2026-05-05"
+  },
+  {
+    "paymentId": "Pay08",
+    "relationId": "RE08",
+    "tenantId": "CO01",
+    "basePrice": 900,
+    "waterHygineApplies": true,
+    "indexationApplies": false,
+    "additionalTaxes": [
+      {
+        "reason": "Такса с коментар",
+        "amount": 200,
+        "text": "Това е моят коментар"
+      }
+    ],
+    "electricityTax": null,
+    "paymentFreq": 15,
+    "totalTax": 1230,
+    "startDate": "2026-05-07",
+    "nextPaymentDate": "2026-05-22",
+    "lastPaymentDate": null
+  },
+  {
+    "paymentId": "Pay08",
+    "relationId": "RE09",
+    "tenantId": "CO01",
+    "basePrice": 500,
+    "waterHygineApplies": true,
+    "indexationApplies": true,
+    "additionalTaxes": [],
+    "electricityTax": null,
+    "paymentFreq": 17,
+    "totalTax": 730.8,
+    "startDate": "2026-05-21",
+    "nextPaymentDate": "2026-06-07",
+    "lastPaymentDate": null
+  },
+  {
+    "paymentId": "Pay04",
+    "relationId": "RE03",
+    "tenantId": "CO02",
+    "basePrice": 1200,
+    "waterHygineApplies": true,
+    "indexationApplies": true,
+    "additionalTaxes": [],
+    "electricityTax": null,
+    "paymentFreq": 5,
+    "totalTax": 1542.8,
+    "startDate": "2026-04-25",
+    "nextPaymentDate": "2026-05-10",
+    "lastPaymentDate": "2026-05-05"
+  }
+]
